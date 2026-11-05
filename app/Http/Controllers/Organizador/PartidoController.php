@@ -3,10 +3,15 @@
 namespace App\Http\Controllers\Organizador;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class PartidoController extends Controller
 {
+    /**
+     * @return array<int, array<string, int|string>>
+     */
     private function partidos(): array
     {
         return [
@@ -17,23 +22,23 @@ class PartidoController extends Controller
         ];
     }
 
-    public function index()
+    public function index(): View
     {
         $partidos = $this->partidos();
 
         return view('organizador.partidos.index', compact('partidos'));
     }
 
-    public function resultado($id)
+    public function resultado(int $id): View
     {
-        $partido = collect($this->partidos())->firstWhere('id', (int) $id);
+        $partido = collect($this->partidos())->firstWhere('id', $id);
 
         abort_if(! $partido, 404);
 
         return view('organizador.partidos.resultado', compact('partido'));
     }
 
-    public function guardarResultado(Request $request, $id)
+    public function guardarResultado(Request $request, int $id): RedirectResponse
     {
         $request->validate([
             'goles_local' => ['required', 'integer', 'min:0', 'max:99'],

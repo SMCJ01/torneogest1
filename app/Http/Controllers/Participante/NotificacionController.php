@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Participante;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class NotificacionController extends Controller
 {
-    public function edit()
+    public function edit(): View
     {
         $preferencia = ['activos' => true, 'canal' => 'correo', 'anticipacion' => 24];
 
@@ -19,7 +21,7 @@ class NotificacionController extends Controller
         return view('participante.notificaciones.edit', compact('preferencia', 'recientes'));
     }
 
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         $request->validate([
             'activos' => ['required', 'boolean'],
