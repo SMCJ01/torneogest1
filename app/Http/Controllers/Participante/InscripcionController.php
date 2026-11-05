@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Participante;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class InscripcionController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $inscripciones = [
             ['torneo' => 'Copa UDH 2026', 'equipo' => 'Los Halcones', 'fecha' => '2026-10-28', 'estado' => 'Aprobada', 'observacion' => '—'],
@@ -18,7 +20,7 @@ class InscripcionController extends Controller
         return view('participante.inscripciones.index', compact('inscripciones'));
     }
 
-    public function create()
+    public function create(): View
     {
         $torneos = ['Liga Barrial Amarilis', 'Open de Tenis Huánuco'];
         $equipos = ['Los Halcones', 'Kotosh Gaming'];
@@ -26,7 +28,7 @@ class InscripcionController extends Controller
         return view('participante.inscripciones.create', compact('torneos', 'equipos'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'torneo' => ['required', 'string'],

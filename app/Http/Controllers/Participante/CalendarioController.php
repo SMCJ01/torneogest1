@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Participante;
 
 use App\Http\Controllers\Controller;
+use Illuminate\View\View;
 
 class CalendarioController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $partidos = [
             ['fecha' => '2026-11-10 16:00', 'torneo' => 'Copa UDH 2026', 'equipo' => 'Los Halcones', 'rival' => 'Leones del Huallaga', 'sede' => 'Estadio Heraclio Tapia', 'estado' => 'Finalizado'],

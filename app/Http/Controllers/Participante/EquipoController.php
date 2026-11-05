@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Participante;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class EquipoController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $equipos = [
             ['id' => 1, 'nombre' => 'Los Halcones', 'disciplina' => 'Fútbol', 'capitan' => 'Participante Demo', 'integrantes' => 9],
@@ -17,14 +19,14 @@ class EquipoController extends Controller
         return view('participante.equipos.index', compact('equipos'));
     }
 
-    public function create()
+    public function create(): View
     {
         $disciplinas = ['Fútbol', 'Tenis', 'eSports (League of Legends)'];
 
         return view('participante.equipos.create', compact('disciplinas'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'nombre' => ['required', 'string', 'max:100'],

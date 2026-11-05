@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Organizador;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class TorneoController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $torneos = [
             ['id' => 1, 'nombre' => 'Copa UDH 2026', 'disciplina' => 'Fútbol', 'formato' => 'Fase de grupos + eliminación', 'inicio' => '2026-11-10', 'fin' => '2026-12-05', 'equipos' => '8 / 8', 'visibilidad' => 'Público', 'estado' => 'En curso'],
@@ -18,7 +20,7 @@ class TorneoController extends Controller
         return view('organizador.torneos.index', compact('torneos'));
     }
 
-    public function create()
+    public function create(): View
     {
         $disciplinas = ['Fútbol', 'Tenis', 'eSports (League of Legends)'];
 
@@ -31,7 +33,7 @@ class TorneoController extends Controller
         return view('organizador.torneos.create', compact('disciplinas', 'formatos'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'nombre' => ['required', 'string', 'max:150'],

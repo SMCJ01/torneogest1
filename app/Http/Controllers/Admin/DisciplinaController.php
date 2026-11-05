@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class DisciplinaController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $disciplinas = [
             ['id' => 1, 'nombre' => 'Fútbol', 'modalidad' => 'Equipos', 'victoria' => 3, 'empate' => 1, 'permite_empate' => true],
@@ -18,12 +20,12 @@ class DisciplinaController extends Controller
         return view('admin.disciplinas.index', compact('disciplinas'));
     }
 
-    public function create()
+    public function create(): View
     {
         return view('admin.disciplinas.create');
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'nombre' => ['required', 'string', 'max:100'],
