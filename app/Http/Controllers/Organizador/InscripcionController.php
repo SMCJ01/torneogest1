@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Organizador;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class InscripcionController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $inscripciones = [
             ['id' => 1, 'torneo' => 'Liga Barrial Amarilis', 'equipo' => 'Los Halcones', 'capitan' => 'Participante Demo', 'fecha' => '2026-11-03', 'estado' => 'Pendiente'],
@@ -19,7 +21,7 @@ class InscripcionController extends Controller
         return view('organizador.inscripciones.index', compact('inscripciones'));
     }
 
-    public function revisar(Request $request)
+    public function revisar(Request $request): RedirectResponse
     {
         $request->validate([
             'inscripcion_id' => ['required', 'integer'],

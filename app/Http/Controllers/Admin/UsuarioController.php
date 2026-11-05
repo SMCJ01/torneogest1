@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class UsuarioController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $usuarios = [
             ['id' => 1, 'nombre' => 'Administrador TorneoGest', 'email' => 'admin@torneogest.test', 'telefono' => '962000001', 'rol' => 'administrador', 'activo' => true],
@@ -19,14 +21,14 @@ class UsuarioController extends Controller
         return view('admin.usuarios.index', compact('usuarios'));
     }
 
-    public function create()
+    public function create(): View
     {
         $roles = ['administrador' => 'Administrador', 'organizador' => 'Organizador', 'participante' => 'Participante'];
 
         return view('admin.usuarios.create', compact('roles'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],

@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
+
 class PublicoController extends Controller
 {
-    public function torneos()
+    public function torneos(): View
     {
         $torneos = [
             ['nombre' => 'Copa UDH 2026', 'disciplina' => 'Fútbol', 'formato' => 'Fase de grupos + eliminación', 'inicio' => '2026-11-10', 'equipos' => '8 / 8', 'estado' => 'En curso'],
@@ -16,7 +18,7 @@ class PublicoController extends Controller
         return view('publico.torneos', compact('torneos'));
     }
 
-    public function posiciones()
+    public function posiciones(): View
     {
         $torneo = 'Copa UDH 2026 · Grupo A';
 
