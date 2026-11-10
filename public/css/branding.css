@@ -1,59 +1,34 @@
 /* Colores de TorneoGest */
-:root {
-    --tg-primario: #1E3A8A;
-    --tg-secundario: #15803D;
-    --tg-acento: #F59E0B;
-    --tg-fondo: #F5F7FA;
-    --tg-texto: #1F2937;
-}
-
-body {
-    background-color: var(--tg-fondo);
-    color: var(--tg-texto);
-}
-
-h1, h2, h3 {
-    color: var(--tg-primario);
-}
-
-/* Menú */
 .tg-navbar {
-    background-color: var(--tg-primario);
+    background-color: #1E3A8A;
 }
 
+.tg-navbar a,
 .tg-navbar .navbar-brand,
 .tg-navbar .nav-link {
     color: #FFFFFF;
 }
 
-.tg-navbar .nav-link.active {
-    color: var(--tg-acento);
-}
-
-/* Botones */
 .btn-primary {
-    background-color: var(--tg-primario);
-    border-color: var(--tg-primario);
+    background-color: #1E3A8A;
+    border-color: #1E3A8A;
 }
 
 .btn-success {
-    background-color: var(--tg-secundario);
-    border-color: var(--tg-secundario);
+    background-color: #15803D;
+    border-color: #15803D;
+}
+
+/* Formularios sin recuadro */
+.card {
+    border: none;
+}
+
+.card-body {
+    padding: 0;
 }
 
 .btn-warning {
-    background-color: var(--tg-acento);
-    border-color: var(--tg-acento);
-}
-
-/* Tablas */
-.table thead th {
-    background-color: var(--tg-primario);
-    color: #FFFFFF;
-}
-
-/* Pie de página */
-.tg-footer {
-    background-color: var(--tg-texto);
-    color: #FFFFFF;
+    background-color: #F59E0B;
+    border-color: #F59E0B;
 }

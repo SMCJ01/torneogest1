@@ -17,7 +17,7 @@
     @endauth
 
     <h2 class="h4 mt-5">Torneos</h2>
-    <table class="table table-bordered bg-white">
+    <table class="table table-bordered">
         <thead>
             <tr>
                 <th>Torneo</th>
