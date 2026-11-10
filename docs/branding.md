@@ -19,10 +19,11 @@ Colores de apoyo: superficie `#FFFFFF` (tarjetas y formularios), borde `#D9DEE7`
 Los colores se definen una sola vez como variables CSS en `public/css/branding.css` (`--tg-primario`, `--tg-secundario`, `--tg-acento`, `--tg-fondo`, `--tg-texto`) y se aplican a:
 
 - Menú (`.tg-navbar`) y pie de página (`.tg-footer`).
-- Botones (`.btn-primary`, `.btn-success`, `.btn-warning`, `.btn-outline-primary`), sobrescribiendo las variables de Bootstrap.
-- Enlaces y encabezados (`a`, `h1`–`h5`).
-- Tablas (`.table thead th` y fila al pasar el cursor).
-- Etiquetas de estado (`.tg-estado-*`) y foco de los campos de formulario.
+- Botones (`.btn-primary`, `.btn-success`, `.btn-warning`).
+- Encabezados (`h1`–`h3`) y cabecera de las tablas (`.table thead th`).
+- Estados con las etiquetas `badge` de Bootstrap (verde: aprobada/finalizado, amarillo: pendiente/programado, azul: en curso).
+
+En el Hito 2 se simplificó la interfaz: menos estilos propios y más clases normales de Bootstrap, manteniendo la misma paleta.
 
 Las vistas no tienen colores escritos directamente: solo usan clases.
 
@@ -37,7 +38,7 @@ Mínimo exigido para texto normal (nivel AA): **4.5:1**.
 | Texto `#1F2937` | Acento `#F59E0B` | 6.83:1 | AA |
 | Texto `#1F2937` | Fondo `#F5F7FA` | 13.68:1 | AA y AAA |
 | Primario `#1E3A8A` | Fondo `#F5F7FA` | 9.65:1 | AA y AAA |
-| Gris `#E5E7EB` | Texto `#1F2937` (pie) | 11.86:1 | AA y AAA |
+| Blanco `#FFFFFF` | Texto `#1F2937` (pie) | 14.68:1 | AA y AAA |
 | Texto `#1F2937` | Borde `#D9DEE7` (estado neutro) | 10.87:1 | AA y AAA |
 
 Regla aplicada: sobre el acento dorado siempre se usa texto oscuro, nunca blanco.

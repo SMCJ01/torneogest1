@@ -1,10 +1,10 @@
-<div class="row g-3 mb-4">
+<div class="row mb-4">
     @foreach ($resumen as $item)
-        <div class="col-md-4">
-            <div class="card tg-tarjeta-resumen h-100">
+        <div class="col-md-4 mb-2">
+            <div class="card">
                 <div class="card-body">
-                    <div class="text-secondary small">{{ $item['titulo'] }}</div>
-                    <div class="valor">{{ $item['valor'] }}</div>
+                    <p class="mb-1">{{ $item['titulo'] }}</p>
+                    <h3>{{ $item['valor'] }}</h3>
                 </div>
             </div>
         </div>
