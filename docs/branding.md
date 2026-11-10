@@ -16,13 +16,11 @@ Colores de apoyo: superficie `#FFFFFF` (tarjetas y formularios), borde `#D9DEE7`
 
 ## Aplicación
 
-Los colores se aplican en `public/css/branding.css` con un estilo básico:
+Desde el Hito 2 la interfaz usa el **layout del starter kit Livewire** (menú lateral, componentes Flux y Tailwind CSS) con un estilo simple. Los colores de TorneoGest se definen en `resources/css/app.css`:
 
-- Menú superior en azul primario `#1E3A8A` con texto blanco.
-- Botones: azul (`.btn-primary`), verde (`.btn-success`) y amarillo (`.btn-warning`).
-- El resto usa el estilo normal de Bootstrap: fondo blanco, tablas con borde y textos sin colores especiales.
-
-En el Hito 2 se simplificó el estilo de toda la interfaz, incluidas las pantallas de inicio de sesión y registro, que ahora usan el mismo diseño que el resto del sistema.
+- Color de acento del kit (`--color-accent`): azul primario `#1E3A8A` en modo claro y dorado `#F59E0B` en modo oscuro. Lo usan los botones principales, los enlaces y el menú activo.
+- Estados con `flux:badge`: verde (aprobada / finalizado), ámbar (pendiente / programado), azul (en curso) y rojo (rechazada).
+- Tablas con la clase sencilla `.tabla` (bordes y encabezado gris).
 
 ## Legibilidad (contraste WCAG 2.1)
 

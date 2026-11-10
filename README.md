@@ -35,7 +35,7 @@ Módulo principal del cliente (**participante**) conectado a la base de datos My
 - Laravel 13.40 (PHP 8.3+, probado con PHP 8.5 en Laragon), arquitectura MVC
 - Starter kit Livewire (Laravel Fortify) y pruebas con Pest
 - MySQL 8
-- Blade + Bootstrap 5.3 y variables CSS propias (`public/css/branding.css`)
+- Blade con el layout y los componentes Flux del starter kit Livewire (Tailwind CSS), con los colores de TorneoGest en `resources/css/app.css`
 - Interfaz y mensajes de validación en español (`laravel-lang/common`, `APP_LOCALE=es`)
 
 > Requisito en Laragon: la extensión `zip` de PHP debe estar habilitada en `php.ini` (`extension=zip`) para que Composer pueda instalar dependencias.
@@ -117,10 +117,10 @@ app/Models/           User, Disciplina, Torneo, Equipo, Inscripcion, Partido
 database/seeders/     UserSeeder, DatosPruebaSeeder
 resources/views/
 ├── layouts/torneogest.blade.php
-├── partials/         menu, pie, alertas, estado, resumen
+├── partials/         alertas, estado, resumen
 ├── admin/  organizador/  participante/  publico/  errors/
 └── inicio.blade.php
-public/css/branding.css
+resources/css/app.css   colores de TorneoGest y clase .tabla
 docs/                 branding.md, navegacion.md, bitacora.md, bitacora.docx, evidencias/
 ```
 
