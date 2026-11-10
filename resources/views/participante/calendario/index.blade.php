@@ -23,12 +23,17 @@
             <tbody>
                 @forelse ($partidos as $partido)
                     <tr>
-                        <td>{{ $partido['fecha'] }}</td>
-                        <td>{{ $partido['torneo'] }}</td>
-                        <td>{{ $partido['equipo'] }}</td>
-                        <td>{{ $partido['rival'] }}</td>
-                        <td>{{ $partido['sede'] }}</td>
-                        <td>@include('partials.estado', ['estado' => $partido['estado']])</td>
+                        <td>{{ \Carbon\Carbon::parse($partido->fecha)->format('d/m/Y H:i') }}</td>
+                        <td>{{ $partido->torneo->nombre }}</td>
+                        @if ($idsEquipos->contains($partido->equipo_local_id))
+                            <td>{{ $partido->local->nombre }}</td>
+                            <td>{{ $partido->visitante->nombre }}</td>
+                        @else
+                            <td>{{ $partido->visitante->nombre }}</td>
+                            <td>{{ $partido->local->nombre }}</td>
+                        @endif
+                        <td>{{ $partido->sede }}</td>
+                        <td>@include('partials.estado', ['estado' => $partido->estado])</td>
                     </tr>
                 @empty
                     <tr>
