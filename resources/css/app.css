@@ -23,16 +23,18 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
+    /* Colores de TorneoGest: azul primario */
+    --color-accent: #1E3A8A;
+    --color-accent-content: #1E3A8A;
     --color-accent-foreground: var(--color-white);
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        /* En modo oscuro se usa el dorado de acento */
+        --color-accent: #F59E0B;
+        --color-accent-content: #F59E0B;
+        --color-accent-foreground: #1F2937;
     }
 }
 
@@ -64,3 +66,17 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* Tablas simples de TorneoGest */
+.tabla {
+    @apply w-full text-sm;
+}
+
+.tabla th,
+.tabla td {
+    @apply border border-zinc-200 px-3 py-2 text-start dark:border-zinc-700;
+}
+
+.tabla th {
+    @apply bg-zinc-100 font-medium dark:bg-zinc-900;
+}
