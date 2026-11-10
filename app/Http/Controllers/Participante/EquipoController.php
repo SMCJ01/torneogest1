@@ -34,6 +34,8 @@ class EquipoController extends Controller
             'integrantes' => 'required|integer|min:1|max:30',
         ], [
             'nombre.unique' => 'Ya existe un equipo con ese nombre.',
+            'integrantes.min' => 'El equipo debe tener al menos 1 integrante.',
+            'integrantes.max' => 'El equipo puede tener como máximo 30 integrantes.',
         ], [
             'disciplina_id' => 'disciplina',
             'integrantes' => 'número de integrantes',
