@@ -3,39 +3,52 @@
 namespace App\Http\Controllers\Participante;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Disciplina;
+use App\Models\Equipo;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class EquipoController extends Controller
 {
-    public function index(): View
+    // Lista los equipos del participante que inició sesión
+    public function index()
     {
-        $equipos = [
-            ['id' => 1, 'nombre' => 'Los Halcones', 'disciplina' => 'Fútbol', 'capitan' => 'Participante Demo', 'integrantes' => 9],
-            ['id' => 2, 'nombre' => 'Kotosh Gaming', 'disciplina' => 'eSports (League of Legends)', 'capitan' => 'Participante Demo', 'integrantes' => 5],
-        ];
+        $equipos = Equipo::where('user_id', auth()->id())->get();
 
         return view('participante.equipos.index', compact('equipos'));
     }
 
-    public function create(): View
+    // Muestra el formulario para crear un equipo
+    public function create()
     {
-        $disciplinas = ['Fútbol', 'Tenis', 'eSports (League of Legends)'];
+        $disciplinas = Disciplina::all();
 
         return view('participante.equipos.create', compact('disciplinas'));
     }
 
-    public function store(Request $request): RedirectResponse
+    // Guarda el equipo en la base de datos
+    public function store(Request $request)
     {
         $request->validate([
-            'nombre' => ['required', 'string', 'max:100'],
-            'disciplina' => ['required', 'string'],
-            'logo' => ['nullable', 'url'],
-            'integrantes' => ['required', 'string'],
+            'nombre' => 'required|max:100|unique:equipos,nombre',
+            'disciplina_id' => 'required|exists:disciplinas,id',
+            'integrantes' => 'required|integer|min:1|max:30',
+        ], [
+            'nombre.unique' => 'Ya existe un equipo con ese nombre.',
+            'integrantes.min' => 'El equipo debe tener al menos 1 integrante.',
+            'integrantes.max' => 'El equipo puede tener como máximo 30 integrantes.',
+        ], [
+            'disciplina_id' => 'disciplina',
+            'integrantes' => 'número de integrantes',
+        ]);
+
+        Equipo::create([
+            'nombre' => $request->nombre,
+            'disciplina_id' => $request->disciplina_id,
+            'user_id' => auth()->id(),
+            'integrantes' => $request->integrantes,
         ]);
 
         return redirect()->route('participante.equipos.index')
-            ->with('exito', 'Datos del equipo validados correctamente. El guardado se implementará en el siguiente hito.');
+            ->with('exito', 'Equipo creado correctamente.');
     }
 }
