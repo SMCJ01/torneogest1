@@ -3,33 +3,37 @@
 namespace App\Http\Controllers\Participante;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class NotificacionController extends Controller
 {
-    public function edit(): View
+    // Muestra las preferencias guardadas del participante
+    public function edit()
     {
-        $preferencia = ['activos' => true, 'canal' => 'correo', 'anticipacion' => 24];
+        $usuario = auth()->user();
 
-        $recientes = [
-            ['fecha' => '2026-11-09 16:00', 'mensaje' => 'Recordatorio: Los Halcones vs Leones del Huallaga mañana a las 16:00.', 'canal' => 'Correo'],
-            ['fecha' => '2026-11-04 10:15', 'mensaje' => 'Tu inscripción en Copa UDH 2026 fue aprobada.', 'canal' => 'Correo'],
-        ];
-
-        return view('participante.notificaciones.edit', compact('preferencia', 'recientes'));
+        return view('participante.notificaciones.edit', compact('usuario'));
     }
 
-    public function update(Request $request): RedirectResponse
+    // Guarda las preferencias en la tabla users
+    public function update(Request $request)
     {
         $request->validate([
-            'activos' => ['required', 'boolean'],
-            'canal' => ['required', 'in:correo,push'],
-            'anticipacion' => ['required', 'integer', 'min:1', 'max:168'],
+            'activos' => 'required|boolean',
+            'canal' => 'required|in:correo,push',
+            'anticipacion' => 'required|integer|min:1|max:168',
+        ], [], [
+            'activos' => 'recordatorios',
+            'anticipacion' => 'anticipación',
         ]);
 
+        $usuario = auth()->user();
+        $usuario->notif_activos = $request->activos;
+        $usuario->notif_canal = $request->canal;
+        $usuario->notif_anticipacion = $request->anticipacion;
+        $usuario->save();
+
         return redirect()->route('participante.notificaciones.edit')
-            ->with('exito', 'Preferencias validadas correctamente. El guardado se implementará en el siguiente hito.');
+            ->with('exito', 'Preferencias guardadas correctamente.');
     }
 }
