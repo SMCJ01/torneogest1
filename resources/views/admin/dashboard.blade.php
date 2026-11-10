@@ -1,19 +1,19 @@
 @extends('layouts.torneogest')
 
-@section('titulo', 'Dashboard administrador')
+@section('titulo', 'Panel del administrador')
 
 @section('encabezado')
-    <h1 class="h3">Panel del administrador</h1>
-    <p>Gestiona los usuarios y las disciplinas deportivas de la plataforma.</p>
+    <flux:heading size="xl" level="1">Panel del administrador</flux:heading>
+    <flux:text class="mb-6">Gestiona los usuarios y las disciplinas deportivas de la plataforma.</flux:text>
 @endsection
 
 @section('contenido')
     @include('partials.resumen')
 
-    <div class="d-flex flex-wrap gap-2">
-        <a href="{{ route('admin.usuarios.index') }}" class="btn btn-primary">Ver usuarios</a>
-        <a href="{{ route('admin.usuarios.create') }}" class="btn btn-success">Registrar usuario</a>
-        <a href="{{ route('admin.disciplinas.index') }}" class="btn btn-outline-primary">Ver disciplinas</a>
-        <a href="{{ route('admin.disciplinas.create') }}" class="btn btn-warning">Nueva disciplina</a>
+    <div class="flex flex-wrap gap-2">
+        <flux:button :href="route('admin.usuarios.index')" variant="primary">Ver usuarios</flux:button>
+        <flux:button :href="route('admin.usuarios.create')">Registrar usuario</flux:button>
+        <flux:button :href="route('admin.disciplinas.index')">Ver disciplinas</flux:button>
+        <flux:button :href="route('admin.disciplinas.create')">Nueva disciplina</flux:button>
     </div>
 @endsection

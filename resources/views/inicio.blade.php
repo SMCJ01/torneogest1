@@ -4,20 +4,22 @@
 
 @section('contenido')
     @guest
-        <h1>Bienvenido a TorneoGest</h1>
-        <p>Sistema para crear torneos, inscribir equipos y ver la tabla de posiciones.</p>
-        <a href="{{ route('register') }}" class="btn btn-warning">Registrarse</a>
-        <a href="{{ route('login') }}" class="btn btn-primary">Iniciar sesión</a>
+        <flux:heading size="xl" level="1">Bienvenido a TorneoGest</flux:heading>
+        <flux:text class="mb-4">Sistema para crear torneos, inscribir equipos y ver la tabla de posiciones.</flux:text>
+        <div class="flex gap-2">
+            <flux:button :href="route('register')" variant="primary">Registrarse</flux:button>
+            <flux:button :href="route('login')">Iniciar sesión</flux:button>
+        </div>
     @endguest
 
     @auth
-        <h1>Hola, {{ auth()->user()->name }}</h1>
-        <p>Ingresaste como {{ auth()->user()->rol }}.</p>
-        <a href="{{ route('dashboard') }}" class="btn btn-primary">Ir a mi panel</a>
+        <flux:heading size="xl" level="1">Hola, {{ auth()->user()->name }}</flux:heading>
+        <flux:text class="mb-4">Ingresaste como {{ auth()->user()->rol }}.</flux:text>
+        <flux:button :href="route('dashboard')" variant="primary">Ir a mi panel</flux:button>
     @endauth
 
-    <h2 class="h4 mt-5">Torneos</h2>
-    <table class="table table-bordered">
+    <flux:heading size="lg" class="mt-8 mb-4">Torneos</flux:heading>
+    <table class="tabla">
         <thead>
             <tr>
                 <th>Torneo</th>

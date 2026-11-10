@@ -1,25 +1,42 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('titulo', 'Inicio') - TorneoGest</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="{{ asset('css/branding.css') }}" rel="stylesheet">
-</head>
-<body>
-    @include('partials.menu')
-
-    <div class="container my-4">
+{{-- Layout de TorneoGest basado en el starter kit Livewire --}}
+@auth
+    {{-- Usuario con sesión: menú lateral del starter kit --}}
+    <x-layouts::app :title="$__env->yieldContent('titulo')">
         @yield('encabezado')
-
         @include('partials.alertas')
-
         @yield('contenido')
-    </div>
+    </x-layouts::app>
+@else
+    {{-- Invitado: barra superior simple --}}
+    <!DOCTYPE html>
+    <html lang="es" class="dark">
+    <head>
+        @include('partials.head', ['title' => $__env->yieldContent('titulo')])
+    </head>
+    <body class="min-h-screen bg-white dark:bg-zinc-800">
+        <flux:header container class="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+            <x-app-logo href="{{ route('home') }}" />
 
-    @include('partials.pie')
+            <flux:navbar class="ms-4">
+                <flux:navbar.item :href="route('publico.torneos')">Torneos</flux:navbar.item>
+                <flux:navbar.item :href="route('publico.posiciones')">Posiciones</flux:navbar.item>
+            </flux:navbar>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+            <flux:spacer />
+
+            <flux:navbar>
+                <flux:navbar.item :href="route('login')">Iniciar sesión</flux:navbar.item>
+                <flux:navbar.item :href="route('register')">Registrarse</flux:navbar.item>
+            </flux:navbar>
+        </flux:header>
+
+        <flux:main container>
+            @yield('encabezado')
+            @include('partials.alertas')
+            @yield('contenido')
+        </flux:main>
+
+        @fluxScripts
+    </body>
+    </html>
+@endauth

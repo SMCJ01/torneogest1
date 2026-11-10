@@ -1,19 +1,19 @@
 @extends('layouts.torneogest')
 
-@section('titulo', 'Dashboard participante')
+@section('titulo', 'Panel del participante')
 
 @section('encabezado')
-    <h1 class="h3">Panel del participante</h1>
-    <p>Administra tus equipos, inscríbete en torneos y revisa tu calendario.</p>
+    <flux:heading size="xl" level="1">Panel del participante</flux:heading>
+    <flux:text class="mb-6">Administra tus equipos, inscríbete en torneos y revisa tu calendario.</flux:text>
 @endsection
 
 @section('contenido')
     @include('partials.resumen')
 
-    <div class="d-flex flex-wrap gap-2">
-        <a href="{{ route('participante.equipos.create') }}" class="btn btn-success">Crear equipo</a>
-        <a href="{{ route('participante.inscripciones.create') }}" class="btn btn-warning">Solicitar inscripción</a>
-        <a href="{{ route('participante.calendario.index') }}" class="btn btn-primary">Mi calendario</a>
-        <a href="{{ route('participante.notificaciones.edit') }}" class="btn btn-outline-primary">Notificaciones</a>
+    <div class="flex flex-wrap gap-2">
+        <flux:button :href="route('participante.equipos.create')" variant="primary">Crear equipo</flux:button>
+        <flux:button :href="route('participante.inscripciones.create')">Solicitar inscripción</flux:button>
+        <flux:button :href="route('participante.calendario.index')">Mi calendario</flux:button>
+        <flux:button :href="route('participante.notificaciones.edit')">Notificaciones</flux:button>
     </div>
 @endsection
