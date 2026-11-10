@@ -4,7 +4,7 @@
 
 @section('encabezado')
     <h1 class="h3">Solicitar inscripción</h1>
-    <p>Solo aparecen los torneos con inscripciones abiertas y cupos disponibles.</p>
+    <p>Solo aparecen los torneos con inscripciones abiertas.</p>
 @endsection
 
 @section('contenido')
@@ -14,24 +14,24 @@
                 @csrf
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label for="torneo" class="form-label">Torneo</label>
-                        <select id="torneo" name="torneo" class="form-select @error('torneo') is-invalid @enderror">
+                        <label for="torneo_id" class="form-label">Torneo</label>
+                        <select id="torneo_id" name="torneo_id" class="form-select @error('torneo_id') is-invalid @enderror">
                             <option value="">Selecciona</option>
                             @foreach ($torneos as $torneo)
-                                <option value="{{ $torneo }}" @selected(old('torneo') === $torneo)>{{ $torneo }}</option>
+                                <option value="{{ $torneo->id }}" @selected(old('torneo_id') == $torneo->id)>{{ $torneo->nombre }} ({{ $torneo->disciplina->nombre }})</option>
                             @endforeach
                         </select>
-                        @error('torneo') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        @error('torneo_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="equipo" class="form-label">Equipo</label>
-                        <select id="equipo" name="equipo" class="form-select @error('equipo') is-invalid @enderror">
+                        <label for="equipo_id" class="form-label">Equipo</label>
+                        <select id="equipo_id" name="equipo_id" class="form-select @error('equipo_id') is-invalid @enderror">
                             <option value="">Selecciona</option>
                             @foreach ($equipos as $equipo)
-                                <option value="{{ $equipo }}" @selected(old('equipo') === $equipo)>{{ $equipo }}</option>
+                                <option value="{{ $equipo->id }}" @selected(old('equipo_id') == $equipo->id)>{{ $equipo->nombre }} ({{ $equipo->disciplina->nombre }})</option>
                             @endforeach
                         </select>
-                        @error('equipo') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        @error('equipo_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="col-12">
                         <div class="form-check">

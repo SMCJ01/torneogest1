@@ -10,7 +10,19 @@ Proyecto del curso **Lenguaje de Programación III** · Universidad de Huánuco 
 |---|---|
 | Solórzano Moya, Crilmer Juan | @SMCJ01 |
 
-## Estado: Hito 1
+## Estado: Hito 2
+
+Módulo principal del cliente (**participante**) conectado a la base de datos MySQL:
+
+- **Mis equipos**: listar y crear equipos (se guardan en la tabla `equipos`).
+- **Inscripciones**: listar y solicitar la inscripción de un equipo en un torneo (tabla `inscripciones`).
+- **Mi calendario**: partidos de mis equipos (tabla `partidos`).
+- **Notificaciones**: guardar preferencias de recordatorio (columnas `notif_*` de `users`).
+- **Panel**: resumen con el número de equipos, inscripciones activas y próximo partido.
+- Datos de prueba con `database/seeders/DatosPruebaSeeder.php`.
+- Documentación: [docs/hito2/](docs/hito2/) (avance, casos de prueba y capturas).
+
+## Hito 1
 
 - Autenticación con el starter kit Livewire de Laravel 13 (registro, inicio y cierre de sesión).
 - Tres tipos de usuario (administrador, organizador y participante) más el invitado.
@@ -68,13 +80,14 @@ php artisan test
 
 ## Credenciales de prueba
 
-Solo datos de prueba creados por `database/seeders/UserSeeder.php`.
+Solo datos de prueba creados por `database/seeders/UserSeeder.php` y `DatosPruebaSeeder.php`.
 
 | Tipo de usuario | Correo | Contraseña |
 |---|---|---|
 | Administrador | admin@torneogest.test | Admin2026* |
 | Organizador | organizador@torneogest.test | Organiza2026* |
 | Participante | participante@torneogest.test | Participa2026* |
+| Participante (equipos rivales) | rival@torneogest.test | Rival2026* |
 
 Los usuarios que se registran desde el formulario de registro reciben el rol **participante**.
 
@@ -100,6 +113,8 @@ app/Http/Controllers/
 ├── InicioController.php
 └── PublicoController.php
 app/Http/Middleware/VerificarRol.php
+app/Models/           User, Disciplina, Torneo, Equipo, Inscripcion, Partido
+database/seeders/     UserSeeder, DatosPruebaSeeder
 resources/views/
 ├── layouts/torneogest.blade.php
 ├── partials/         menu, pie, alertas, estado, resumen
@@ -132,5 +147,6 @@ Ramas `main`, `develop` y `feature/...`. Cada funcionalidad se desarrolla en su 
 | `feature/branding` | Paleta de colores con variables CSS y su documentación | `feature/branding` → `develop` |
 | `feature/documentacion` | Traducción al español, README, matriz de navegación, bitácora y evidencias | `feature/documentacion` → `develop` |
 | `develop` | Integración del Hito 1 | `develop` → `main` |
+| `feature/modulo-participante` | Hito 2: módulo del participante con base de datos | `feature/modulo-participante` → `develop` → `main` |
 
 Formato de los mensajes de commit: `tipo: descripción` (`feat`, `style`, `docs`, `test`, `chore`).

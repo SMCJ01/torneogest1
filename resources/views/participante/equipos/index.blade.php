@@ -6,7 +6,7 @@
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div>
             <h1 class="h3">Mis equipos</h1>
-            <p>Equipos de los que eres capitán o integrante.</p>
+            <p>Equipos de los que eres capitán.</p>
         </div>
         <a href="{{ route('participante.equipos.create') }}" class="btn btn-success">Crear equipo</a>
     </div>
@@ -26,10 +26,10 @@
             <tbody>
                 @forelse ($equipos as $equipo)
                     <tr>
-                        <td>{{ $equipo['nombre'] }}</td>
-                        <td>{{ $equipo['disciplina'] }}</td>
-                        <td>{{ $equipo['capitan'] }}</td>
-                        <td>{{ $equipo['integrantes'] }}</td>
+                        <td>{{ $equipo->nombre }}</td>
+                        <td>{{ $equipo->disciplina->nombre }}</td>
+                        <td>{{ $equipo->capitan->name }}</td>
+                        <td>{{ $equipo->integrantes }}</td>
                     </tr>
                 @empty
                     <tr>

@@ -2,18 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\View\View;
+use App\Models\Torneo;
 
 class InicioController extends Controller
 {
-    public function index(): View
+    // Página de inicio con los torneos de la base de datos
+    public function index()
     {
-        $destacados = [
-            ['nombre' => 'Copa UDH 2026', 'disciplina' => 'Fútbol', 'formato' => 'Fase de grupos + eliminación', 'estado' => 'En curso'],
-            ['nombre' => 'Liga Barrial Amarilis', 'disciplina' => 'Fútbol', 'formato' => 'Round-robin', 'estado' => 'Inscripciones'],
-            ['nombre' => 'Torneo LoL Huánuco', 'disciplina' => 'eSports', 'formato' => 'Eliminación directa', 'estado' => 'En curso'],
-        ];
+        $torneos = Torneo::orderBy('fecha_inicio')->get();
 
-        return view('inicio', compact('destacados'));
+        return view('inicio', compact('torneos'));
     }
 }

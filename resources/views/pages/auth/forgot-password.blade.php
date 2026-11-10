@@ -1,31 +1,24 @@
-<x-layouts::auth :title="__('Forgot password')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Forgot password')" :description="__('Enter your email to receive a password reset link')" />
+@extends('layouts.torneogest')
 
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+@section('titulo', 'Recuperar contraseña')
 
-        <form method="POST" action="{{ route('password.email') }}" class="flex flex-col gap-6">
-            @csrf
+@section('contenido')
+    <h1 class="h3">Recuperar contraseña</h1>
+    <p>Escribe tu correo y te enviaremos un enlace para cambiar tu contraseña.</p>
 
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                :label="__('Email address')"
-                type="email"
-                required
-                autofocus
-                placeholder="email@example.com"
-            />
+    @if (session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
 
-            <flux:button variant="primary" type="submit" class="w-full" data-test="email-password-reset-link-button">
-                {{ __('Email password reset link') }}
-            </flux:button>
-        </form>
-
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-400">
-            <span>{{ __('Or, return to') }}</span>
-            <flux:link :href="route('login')" wire:navigate>{{ __('log in') }}</flux:link>
+    <form method="POST" action="{{ route('password.email') }}" class="col-md-5">
+        @csrf
+        <div class="mb-3">
+            <label for="email" class="form-label">Correo electrónico</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required autofocus>
+            @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
-    </div>
-</x-layouts::auth>
+        <button type="submit" class="btn btn-primary">Enviar enlace</button>
+    </form>
+
+    <p class="mt-3"><a href="{{ route('login') }}">Volver a iniciar sesión</a></p>
+@endsection
