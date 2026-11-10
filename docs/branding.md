@@ -16,16 +16,13 @@ Colores de apoyo: superficie `#FFFFFF` (tarjetas y formularios), borde `#D9DEE7`
 
 ## Aplicación
 
-Los colores se definen una sola vez como variables CSS en `public/css/branding.css` (`--tg-primario`, `--tg-secundario`, `--tg-acento`, `--tg-fondo`, `--tg-texto`) y se aplican a:
+Los colores se aplican en `public/css/branding.css` con un estilo básico:
 
-- Menú (`.tg-navbar`) y pie de página (`.tg-footer`).
-- Botones (`.btn-primary`, `.btn-success`, `.btn-warning`).
-- Encabezados (`h1`–`h3`) y cabecera de las tablas (`.table thead th`).
-- Estados con las etiquetas `badge` de Bootstrap (verde: aprobada/finalizado, amarillo: pendiente/programado, azul: en curso).
+- Menú superior en azul primario `#1E3A8A` con texto blanco.
+- Botones: azul (`.btn-primary`), verde (`.btn-success`) y amarillo (`.btn-warning`).
+- El resto usa el estilo normal de Bootstrap: fondo blanco, tablas con borde y textos sin colores especiales.
 
-En el Hito 2 se simplificó la interfaz: menos estilos propios y más clases normales de Bootstrap, manteniendo la misma paleta.
-
-Las vistas no tienen colores escritos directamente: solo usan clases.
+En el Hito 2 se simplificó el estilo de toda la interfaz, incluidas las pantallas de inicio de sesión y registro, que ahora usan el mismo diseño que el resto del sistema.
 
 ## Legibilidad (contraste WCAG 2.1)
 
