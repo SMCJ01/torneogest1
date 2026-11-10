@@ -4,7 +4,7 @@
 
 @section('encabezado')
     <h1 class="h3">Crear equipo</h1>
-    <p>Serás el capitán del equipo. Agrega a los integrantes por su correo registrado.</p>
+    <p>Serás el capitán del equipo.</p>
 @endsection
 
 @section('contenido')
@@ -19,23 +19,18 @@
                         @error('nombre') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="disciplina" class="form-label">Disciplina</label>
-                        <select id="disciplina" name="disciplina" class="form-select @error('disciplina') is-invalid @enderror">
+                        <label for="disciplina_id" class="form-label">Disciplina</label>
+                        <select id="disciplina_id" name="disciplina_id" class="form-select @error('disciplina_id') is-invalid @enderror">
                             <option value="">Selecciona</option>
                             @foreach ($disciplinas as $disciplina)
-                                <option value="{{ $disciplina }}" @selected(old('disciplina') === $disciplina)>{{ $disciplina }}</option>
+                                <option value="{{ $disciplina->id }}" @selected(old('disciplina_id') == $disciplina->id)>{{ $disciplina->nombre }}</option>
                             @endforeach
                         </select>
-                        @error('disciplina') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        @error('disciplina_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-12">
-                        <label for="logo" class="form-label">URL del logo (opcional)</label>
-                        <input type="url" id="logo" name="logo" value="{{ old('logo') }}" class="form-control @error('logo') is-invalid @enderror">
-                        @error('logo') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-                    <div class="col-12">
-                        <label for="integrantes" class="form-label">Correos de los integrantes (uno por línea)</label>
-                        <textarea id="integrantes" name="integrantes" rows="4" class="form-control @error('integrantes') is-invalid @enderror">{{ old('integrantes') }}</textarea>
+                    <div class="col-md-6">
+                        <label for="integrantes" class="form-label">Número de integrantes</label>
+                        <input type="number" id="integrantes" name="integrantes" value="{{ old('integrantes') }}" class="form-control @error('integrantes') is-invalid @enderror">
                         @error('integrantes') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                 </div>
