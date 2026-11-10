@@ -25,15 +25,19 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($inscripciones as $inscripcion)
+                @forelse ($inscripciones as $inscripcion)
                     <tr>
-                        <td>{{ $inscripcion['torneo'] }}</td>
-                        <td>{{ $inscripcion['equipo'] }}</td>
-                        <td>{{ $inscripcion['fecha'] }}</td>
-                        <td>@include('partials.estado', ['estado' => $inscripcion['estado']])</td>
-                        <td>{{ $inscripcion['observacion'] }}</td>
+                        <td>{{ $inscripcion->torneo->nombre }}</td>
+                        <td>{{ $inscripcion->equipo->nombre }}</td>
+                        <td>{{ $inscripcion->created_at->format('d/m/Y') }}</td>
+                        <td>@include('partials.estado', ['estado' => $inscripcion->estado])</td>
+                        <td>{{ $inscripcion->observacion ?? '—' }}</td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="5">Todavía no tienes inscripciones.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
