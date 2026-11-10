@@ -3,40 +3,74 @@
 namespace App\Http\Controllers\Participante;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Equipo;
+use App\Models\Inscripcion;
+use App\Models\Torneo;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class InscripcionController extends Controller
 {
-    public function index(): View
+    // Lista las inscripciones de los equipos del participante
+    public function index()
     {
-        $inscripciones = [
-            ['torneo' => 'Copa UDH 2026', 'equipo' => 'Los Halcones', 'fecha' => '2026-10-28', 'estado' => 'Aprobada', 'observacion' => '—'],
-            ['torneo' => 'Liga Barrial Amarilis', 'equipo' => 'Los Halcones', 'fecha' => '2026-11-03', 'estado' => 'Pendiente', 'observacion' => '—'],
-            ['torneo' => 'Torneo LoL Huánuco', 'equipo' => 'Kotosh Gaming', 'fecha' => '2026-10-25', 'estado' => 'Rechazada', 'observacion' => 'Cupo completo'],
-        ];
+        $idsEquipos = Equipo::where('user_id', auth()->id())->pluck('id');
+
+        $inscripciones = Inscripcion::whereIn('equipo_id', $idsEquipos)
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return view('participante.inscripciones.index', compact('inscripciones'));
     }
 
-    public function create(): View
+    // Muestra el formulario para solicitar la inscripción
+    public function create()
     {
-        $torneos = ['Liga Barrial Amarilis', 'Open de Tenis Huánuco'];
-        $equipos = ['Los Halcones', 'Kotosh Gaming'];
+        // Solo torneos con inscripciones abiertas
+        $torneos = Torneo::where('estado', 'Inscripciones')->get();
+        $equipos = Equipo::where('user_id', auth()->id())->get();
 
         return view('participante.inscripciones.create', compact('torneos', 'equipos'));
     }
 
-    public function store(Request $request): RedirectResponse
+    // Guarda la solicitud de inscripción
+    public function store(Request $request)
     {
         $request->validate([
-            'torneo' => ['required', 'string'],
-            'equipo' => ['required', 'string'],
-            'acepta_reglamento' => ['accepted'],
+            'torneo_id' => 'required|exists:torneos,id',
+            'equipo_id' => 'required|exists:equipos,id',
+            'acepta_reglamento' => 'accepted',
+        ], [], [
+            'torneo_id' => 'torneo',
+            'equipo_id' => 'equipo',
+            'acepta_reglamento' => 'reglamento',
+        ]);
+
+        $torneo = Torneo::find($request->torneo_id);
+        $equipo = Equipo::find($request->equipo_id);
+
+        // El equipo debe ser del participante
+        if ($equipo->user_id != auth()->id()) {
+            return back()->withErrors(['equipo_id' => 'Solo puedes inscribir tus propios equipos.'])->withInput();
+        }
+
+        // El equipo debe ser de la misma disciplina del torneo
+        if ($equipo->disciplina_id != $torneo->disciplina_id) {
+            return back()->withErrors(['equipo_id' => 'El equipo no es de la misma disciplina que el torneo.'])->withInput();
+        }
+
+        // No se puede inscribir dos veces en el mismo torneo
+        $existe = Inscripcion::where('torneo_id', $torneo->id)->where('equipo_id', $equipo->id)->exists();
+        if ($existe) {
+            return back()->withErrors(['torneo_id' => 'Este equipo ya tiene una solicitud en este torneo.'])->withInput();
+        }
+
+        Inscripcion::create([
+            'torneo_id' => $torneo->id,
+            'equipo_id' => $equipo->id,
+            'estado' => 'Pendiente',
         ]);
 
         return redirect()->route('participante.inscripciones.index')
-            ->with('exito', 'Solicitud validada correctamente. El registro se implementará en el siguiente hito.');
+            ->with('exito', 'Solicitud de inscripción enviada. Espera la aprobación del organizador.');
     }
 }
