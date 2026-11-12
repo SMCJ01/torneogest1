@@ -1,5 +1,8 @@
-<ul>
+<div class="grid gap-4 md:grid-cols-3 mb-6">
     @foreach ($resumen as $item)
-        <li>{{ $item['titulo'] }}: <b>{{ $item['valor'] }}</b></li>
+        <div class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
+            <flux:text>{{ $item['titulo'] }}</flux:text>
+            <flux:heading size="xl">{{ $item['valor'] }}</flux:heading>
+        </div>
     @endforeach
-</ul>
+</div>

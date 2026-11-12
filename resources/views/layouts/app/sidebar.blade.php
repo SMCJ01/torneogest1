@@ -6,29 +6,35 @@
     <body class="min-h-screen bg-white dark:bg-zinc-800">
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
             <flux:sidebar.header>
-                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
-                </flux:sidebar.group>
+                <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')">Panel</flux:sidebar.item>
+                <flux:sidebar.item icon="trophy" :href="route('publico.torneos')" :current="request()->routeIs('publico.torneos')">Torneos</flux:sidebar.item>
+                <flux:sidebar.item icon="list-bullet" :href="route('publico.posiciones')" :current="request()->routeIs('publico.posiciones')">Posiciones</flux:sidebar.item>
+
+                @if (auth()->user()->rol == 'administrador')
+                    <flux:sidebar.item icon="users" :href="route('admin.usuarios.index')" :current="request()->routeIs('admin.usuarios.*')">Usuarios</flux:sidebar.item>
+                    <flux:sidebar.item icon="tag" :href="route('admin.disciplinas.index')" :current="request()->routeIs('admin.disciplinas.*')">Disciplinas</flux:sidebar.item>
+                @endif
+
+                @if (auth()->user()->rol == 'organizador')
+                    <flux:sidebar.item icon="trophy" :href="route('organizador.torneos.index')" :current="request()->routeIs('organizador.torneos.*')">Mis torneos</flux:sidebar.item>
+                    <flux:sidebar.item icon="clipboard-document-check" :href="route('organizador.inscripciones.index')" :current="request()->routeIs('organizador.inscripciones.*')">Inscripciones</flux:sidebar.item>
+                    <flux:sidebar.item icon="calendar" :href="route('organizador.partidos.index')" :current="request()->routeIs('organizador.partidos.*')">Partidos</flux:sidebar.item>
+                @endif
+
+                @if (auth()->user()->rol == 'participante')
+                    <flux:sidebar.item icon="user-group" :href="route('participante.equipos.index')" :current="request()->routeIs('participante.equipos.*')">Mis equipos</flux:sidebar.item>
+                    <flux:sidebar.item icon="clipboard-document-list" :href="route('participante.inscripciones.index')" :current="request()->routeIs('participante.inscripciones.*')">Inscripciones</flux:sidebar.item>
+                    <flux:sidebar.item icon="calendar" :href="route('participante.calendario.index')" :current="request()->routeIs('participante.calendario.*')">Mi calendario</flux:sidebar.item>
+                    <flux:sidebar.item icon="bell" :href="route('participante.notificaciones.edit')" :current="request()->routeIs('participante.notificaciones.*')">Notificaciones</flux:sidebar.item>
+                @endif
             </flux:sidebar.nav>
 
             <flux:spacer />
-
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
