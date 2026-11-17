@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Organizador;
 
 use App\Http\Controllers\Controller;
+use App\Models\Partido;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -10,43 +11,85 @@ use Illuminate\View\View;
 class PartidoController extends Controller
 {
     /**
-     * @return array<int, array<string, int|string>>
+     * Lista los partidos de los torneos del organizador.
+     *
+     * @return View vista con los partidos y sus marcadores
      */
-    private function partidos(): array
+    public function index()
     {
-        return [
-            ['id' => 1, 'ronda' => 'Grupo A · Fecha 1', 'local' => 'Los Halcones', 'visitante' => 'Leones del Huallaga', 'fecha' => '2026-11-10 16:00', 'sede' => 'Estadio Heraclio Tapia', 'marcador' => '3 - 0', 'estado' => 'Finalizado'],
-            ['id' => 2, 'ronda' => 'Grupo A · Fecha 1', 'local' => 'Real Pillco', 'visitante' => 'Deportivo Kotosh', 'fecha' => '2026-11-10 18:00', 'sede' => 'Estadio Heraclio Tapia', 'marcador' => '2 - 2', 'estado' => 'Finalizado'],
-            ['id' => 3, 'ronda' => 'Grupo A · Fecha 2', 'local' => 'Los Halcones', 'visitante' => 'Real Pillco', 'fecha' => '2026-11-17 16:00', 'sede' => 'Losa UDH La Esperanza', 'marcador' => '—', 'estado' => 'Programado'],
-            ['id' => 4, 'ronda' => 'Grupo A · Fecha 2', 'local' => 'Deportivo Kotosh', 'visitante' => 'Leones del Huallaga', 'fecha' => '2026-11-17 18:00', 'sede' => 'Losa UDH La Esperanza', 'marcador' => '—', 'estado' => 'Programado'],
-        ];
-    }
-
-    public function index(): View
-    {
-        $partidos = $this->partidos();
+        $partidos = Partido::whereHas('torneo', function ($consulta) {
+            $consulta->where('user_id', auth()->id());
+        })
+            ->orderBy('fecha')
+            ->get();
 
         return view('organizador.partidos.index', compact('partidos'));
     }
 
-    public function resultado(int $id): View
+    /**
+     * Muestra el formulario para registrar el resultado de un partido.
+     *
+     * @param  int  $id  id del partido
+     * @return View formulario de resultado
+     */
+    public function resultado($id)
     {
-        $partido = collect($this->partidos())->firstWhere('id', $id);
-
-        abort_if(! $partido, 404);
+        $partido = $this->buscarPartido($id);
 
         return view('organizador.partidos.resultado', compact('partido'));
     }
 
-    public function guardarResultado(Request $request, int $id): RedirectResponse
+    /**
+     * Valida y guarda el marcador; el partido pasa a Finalizado.
+     *
+     * @param  Request  $request  goles del local, goles del visitante y observaciones
+     * @param  int  $id  id del partido
+     * @return RedirectResponse vuelve a la lista con un mensaje de éxito o de error
+     */
+    public function guardarResultado(Request $request, $id)
     {
+        $partido = $this->buscarPartido($id);
+
         $request->validate([
-            'goles_local' => ['required', 'integer', 'min:0', 'max:99'],
-            'goles_visitante' => ['required', 'integer', 'min:0', 'max:99'],
-            'observaciones' => ['nullable', 'string', 'max:500'],
+            'goles_local' => 'required|integer|min:0|max:99',
+            'goles_visitante' => 'required|integer|min:0|max:99',
+            'observaciones' => 'nullable|string|max:500',
+        ], [], [
+            'goles_local' => 'goles del local',
+            'goles_visitante' => 'goles del visitante',
+        ]);
+
+        if ($partido->estado == 'Finalizado') {
+            return back()->withErrors(['goles_local' => 'Este partido ya tiene un resultado registrado.']);
+        }
+
+        if ($request->goles_local == $request->goles_visitante && ! $partido->torneo->disciplina->permite_empate) {
+            return back()->withErrors(['goles_local' => 'La disciplina de este torneo no permite empates.'])->withInput();
+        }
+
+        $partido->update([
+            'goles_local' => $request->goles_local,
+            'goles_visitante' => $request->goles_visitante,
+            'observaciones' => $request->observaciones,
+            'estado' => 'Finalizado',
         ]);
 
         return redirect()->route('organizador.partidos.index')
-            ->with('exito', "Resultado del partido {$id} validado correctamente. El registro se implementará en el siguiente hito.");
+            ->with('exito', "Resultado registrado: {$partido->local->nombre} {$partido->goles_local} - {$partido->goles_visitante} {$partido->visitante->nombre}.");
+    }
+
+    /**
+     * Busca un partido que pertenezca a un torneo del organizador.
+     *
+     * @param  int  $id  id del partido
+     * @return Partido partido encontrado (404 si no existe, 403 si es de otro organizador)
+     */
+    private function buscarPartido($id)
+    {
+        $partido = Partido::findOrFail($id);
+
+        abort_if($partido->torneo->user_id != auth()->id(), 403);
+
+        return $partido;
     }
 }

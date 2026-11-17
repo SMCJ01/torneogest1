@@ -1,17 +1,17 @@
 @extends('layouts.torneogest')
 
-@section('titulo', 'Fixture - Copa UDH 2026')
+@section('titulo', 'Partidos')
 
 @section('encabezado')
-    <flux:heading size="xl" level="1">Fixture - Copa UDH 2026</flux:heading>
-    <flux:text class="mb-6">Partidos programados y resultados registrados.</flux:text>
+    <flux:heading size="xl" level="1">Partidos</flux:heading>
+    <flux:text class="mb-6">Partidos de tus torneos y resultados registrados.</flux:text>
 @endsection
 
 @section('contenido')
     <table class="tabla">
         <thead>
             <tr>
-                <th>Ronda</th>
+                <th>Torneo</th>
                 <th>Local</th>
                 <th>Visitante</th>
                 <th>Fecha y hora</th>
@@ -22,24 +22,28 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($partidos as $partido)
+            @forelse ($partidos as $partido)
                 <tr>
-                    <td>{{ $partido['ronda'] }}</td>
-                    <td>{{ $partido['local'] }}</td>
-                    <td>{{ $partido['visitante'] }}</td>
-                    <td>{{ $partido['fecha'] }}</td>
-                    <td>{{ $partido['sede'] }}</td>
-                    <td>{{ $partido['marcador'] }}</td>
-                    <td>@include('partials.estado', ['estado' => $partido['estado']])</td>
+                    <td>{{ $partido->torneo->nombre }}</td>
+                    <td>{{ $partido->local->nombre }}</td>
+                    <td>{{ $partido->visitante->nombre }}</td>
+                    <td>{{ \Carbon\Carbon::parse($partido->fecha)->format('d/m/Y H:i') }}</td>
+                    <td>{{ $partido->sede }}</td>
+                    <td>{{ $partido->estado == 'Finalizado' ? $partido->goles_local . ' - ' . $partido->goles_visitante : '-' }}</td>
+                    <td>@include('partials.estado', ['estado' => $partido->estado])</td>
                     <td>
-                        @if ($partido['estado'] != 'Finalizado')
-                            <flux:button size="sm" :href="route('organizador.partidos.resultado', $partido['id'])">Registrar resultado</flux:button>
+                        @if ($partido->estado != 'Finalizado')
+                            <flux:button size="sm" :href="route('organizador.partidos.resultado', $partido->id)">Registrar resultado</flux:button>
                         @else
                             Cerrado
                         @endif
                     </td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="8">No hay partidos en tus torneos.</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 @endsection
