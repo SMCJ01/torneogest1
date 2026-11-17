@@ -3,50 +3,80 @@
 namespace App\Http\Controllers\Organizador;
 
 use App\Http\Controllers\Controller;
+use App\Models\Disciplina;
+use App\Models\Torneo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TorneoController extends Controller
 {
-    public function index(): View
+    /**
+     * Lista los torneos creados por el organizador que inició sesión.
+     *
+     * @return View vista con sus torneos y equipos aprobados
+     */
+    public function index()
     {
-        $torneos = [
-            ['id' => 1, 'nombre' => 'Copa UDH 2026', 'disciplina' => 'Fútbol', 'formato' => 'Fase de grupos + eliminación', 'inicio' => '2026-11-10', 'fin' => '2026-12-05', 'equipos' => '8 / 8', 'visibilidad' => 'Público', 'estado' => 'En curso'],
-            ['id' => 2, 'nombre' => 'Liga Barrial Amarilis', 'disciplina' => 'Fútbol', 'formato' => 'Round-robin', 'inicio' => '2026-11-20', 'fin' => '2026-12-20', 'equipos' => '5 / 10', 'visibilidad' => 'Público', 'estado' => 'Inscripciones'],
-            ['id' => 3, 'nombre' => 'Interfacultades Tenis', 'disciplina' => 'Tenis', 'formato' => 'Eliminación directa', 'inicio' => '2026-12-01', 'fin' => '2026-12-03', 'equipos' => '0 / 16', 'visibilidad' => 'Privado', 'estado' => 'Borrador'],
-        ];
+        $torneos = Torneo::where('user_id', auth()->id())
+            ->withCount(['inscripciones as aprobadas' => function ($consulta) {
+                $consulta->where('estado', 'Aprobada');
+            }])
+            ->orderBy('fecha_inicio')
+            ->get();
 
         return view('organizador.torneos.index', compact('torneos'));
     }
 
-    public function create(): View
+    /**
+     * Muestra el formulario para crear un torneo.
+     *
+     * @return View formulario con disciplinas y formatos
+     */
+    public function create()
     {
-        $disciplinas = ['Fútbol', 'Tenis', 'eSports (League of Legends)'];
-
-        $formatos = [
-            'round_robin' => 'Round-robin (todos contra todos)',
-            'eliminacion_directa' => 'Eliminación directa',
-            'grupos' => 'Fase de grupos + eliminación directa',
-        ];
+        $disciplinas = Disciplina::orderBy('nombre')->get();
+        $formatos = Torneo::FORMATOS;
 
         return view('organizador.torneos.create', compact('disciplinas', 'formatos'));
     }
 
-    public function store(Request $request): RedirectResponse
+    /**
+     * Valida y guarda un torneo nuevo a nombre del organizador.
+     *
+     * @param  Request  $request  datos del formulario del torneo
+     * @return RedirectResponse vuelve a la lista con un mensaje de éxito
+     */
+    public function store(Request $request)
     {
         $request->validate([
-            'nombre' => ['required', 'string', 'max:150'],
-            'descripcion' => ['nullable', 'string', 'max:1000'],
-            'disciplina' => ['required', 'string'],
-            'formato' => ['required', 'in:round_robin,eliminacion_directa,grupos'],
-            'fecha_inicio' => ['required', 'date', 'after_or_equal:today'],
-            'fecha_fin' => ['required', 'date', 'after_or_equal:fecha_inicio'],
-            'max_equipos' => ['required', 'integer', 'min:2', 'max:64'],
-            'visibilidad' => ['required', 'in:publico,privado'],
+            'nombre' => 'required|string|max:100',
+            'descripcion' => 'nullable|string|max:1000',
+            'disciplina_id' => 'required|exists:disciplinas,id',
+            'formato' => 'required|in:round_robin,eliminacion_directa,grupos',
+            'fecha_inicio' => 'required|date|after_or_equal:today',
+            'fecha_fin' => 'required|date|after_or_equal:fecha_inicio',
+            'max_equipos' => 'required|integer|min:2|max:64',
+            'visibilidad' => 'required|in:publico,privado',
+        ], [], [
+            'disciplina_id' => 'disciplina',
+            'max_equipos' => 'número máximo de equipos',
+        ]);
+
+        Torneo::create([
+            'nombre' => $request->nombre,
+            'descripcion' => $request->descripcion,
+            'disciplina_id' => $request->disciplina_id,
+            'user_id' => auth()->id(),
+            'formato' => $request->formato,
+            'fecha_inicio' => $request->fecha_inicio,
+            'fecha_fin' => $request->fecha_fin,
+            'cupos' => $request->max_equipos,
+            'visibilidad' => $request->visibilidad,
+            'estado' => 'Inscripciones',
         ]);
 
         return redirect()->route('organizador.torneos.index')
-            ->with('exito', 'Datos del torneo validados correctamente. El guardado se implementará en el siguiente hito.');
+            ->with('exito', 'Torneo creado correctamente. Ya puede recibir inscripciones.');
     }
 }
