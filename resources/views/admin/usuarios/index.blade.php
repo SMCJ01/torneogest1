@@ -18,18 +18,16 @@
                 <th>Correo</th>
                 <th>Teléfono</th>
                 <th>Rol</th>
-                <th>Estado</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($usuarios as $usuario)
                 <tr>
-                    <td>{{ $usuario['id'] }}</td>
-                    <td>{{ $usuario['nombre'] }}</td>
-                    <td>{{ $usuario['email'] }}</td>
-                    <td>{{ $usuario['telefono'] }}</td>
-                    <td>{{ ucfirst($usuario['rol']) }}</td>
-                    <td>@include('partials.estado', ['estado' => $usuario['activo'] ? 'Activo' : 'Inactivo'])</td>
+                    <td>{{ $usuario->id }}</td>
+                    <td>{{ $usuario->name }}</td>
+                    <td>{{ $usuario->email }}</td>
+                    <td>{{ $usuario->telefono }}</td>
+                    <td>{{ ucfirst($usuario->rol) }}</td>
                 </tr>
             @endforeach
         </tbody>

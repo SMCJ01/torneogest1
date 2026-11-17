@@ -3,39 +3,58 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Disciplina;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DisciplinaController extends Controller
 {
-    public function index(): View
+    /**
+     * Lista las disciplinas con sus reglas de puntuación.
+     *
+     * @return View vista con la tabla de disciplinas
+     */
+    public function index()
     {
-        $disciplinas = [
-            ['id' => 1, 'nombre' => 'Fútbol', 'modalidad' => 'Equipos', 'victoria' => 3, 'empate' => 1, 'permite_empate' => true],
-            ['id' => 2, 'nombre' => 'Tenis', 'modalidad' => 'Individual', 'victoria' => 2, 'empate' => 0, 'permite_empate' => false],
-            ['id' => 3, 'nombre' => 'eSports (League of Legends)', 'modalidad' => 'Equipos', 'victoria' => 3, 'empate' => 0, 'permite_empate' => false],
-        ];
+        $disciplinas = Disciplina::orderBy('id')->get();
 
         return view('admin.disciplinas.index', compact('disciplinas'));
     }
 
-    public function create(): View
+    /**
+     * Muestra el formulario para crear una disciplina.
+     *
+     * @return View formulario de disciplina
+     */
+    public function create()
     {
         return view('admin.disciplinas.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    /**
+     * Valida y guarda una disciplina nueva.
+     *
+     * @param  Request  $request  datos del formulario (nombre, modalidad, puntos y si permite empate)
+     * @return RedirectResponse vuelve a la lista con un mensaje de éxito
+     */
+    public function store(Request $request)
     {
         $request->validate([
-            'nombre' => ['required', 'string', 'max:100'],
-            'modalidad' => ['required', 'in:individual,equipos'],
-            'puntos_victoria' => ['required', 'integer', 'min:0', 'max:10'],
-            'puntos_empate' => ['required', 'integer', 'min:0', 'max:10'],
-            'permite_empate' => ['required', 'boolean'],
+            'nombre' => 'required|string|max:100|unique:disciplinas,nombre',
+            'modalidad' => 'required|in:individual,equipos',
+            'puntos_victoria' => 'required|integer|min:0|max:10',
+            'puntos_empate' => 'required|integer|min:0|max:10',
+            'permite_empate' => 'required|boolean',
+        ], [], [
+            'puntos_victoria' => 'puntos por victoria',
+            'puntos_empate' => 'puntos por empate',
+            'permite_empate' => 'permite empate',
         ]);
 
+        Disciplina::create($request->only('nombre', 'modalidad', 'puntos_victoria', 'puntos_empate', 'permite_empate'));
+
         return redirect()->route('admin.disciplinas.index')
-            ->with('exito', 'Datos de la disciplina validados correctamente. El guardado se implementará en el siguiente hito.');
+            ->with('exito', 'Disciplina registrada correctamente.');
     }
 }
