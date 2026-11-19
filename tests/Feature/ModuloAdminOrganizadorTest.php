@@ -122,6 +122,19 @@ class ModuloAdminOrganizadorTest extends TestCase
         $this->assertDatabaseHas('partidos', ['id' => $partido->id, 'goles_local' => 2, 'goles_visitante' => 1, 'estado' => 'Finalizado']);
     }
 
+    public function test_no_se_registra_empate_si_la_disciplina_no_lo_permite(): void
+    {
+        [$organizador, $partido] = $this->partidoProgramado();
+        $partido->torneo->disciplina->update(['permite_empate' => false]);
+
+        $this->actingAs($organizador)->post("/organizador/partidos/{$partido->id}/resultado", [
+            'goles_local' => 1,
+            'goles_visitante' => 1,
+        ])->assertSessionHasErrors('goles_local');
+
+        $this->assertDatabaseHas('partidos', ['id' => $partido->id, 'estado' => 'Programado']);
+    }
+
     public function test_otro_organizador_no_registra_resultados_ajenos(): void
     {
         [, $partido] = $this->partidoProgramado();
