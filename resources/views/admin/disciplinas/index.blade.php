@@ -24,12 +24,12 @@
         <tbody>
             @foreach ($disciplinas as $disciplina)
                 <tr>
-                    <td>{{ $disciplina['id'] }}</td>
-                    <td>{{ $disciplina['nombre'] }}</td>
-                    <td>{{ $disciplina['modalidad'] }}</td>
-                    <td>{{ $disciplina['victoria'] }}</td>
-                    <td>{{ $disciplina['empate'] }}</td>
-                    <td>{{ $disciplina['permite_empate'] ? 'Sí' : 'No' }}</td>
+                    <td>{{ $disciplina->id }}</td>
+                    <td>{{ $disciplina->nombre }}</td>
+                    <td>{{ ucfirst($disciplina->modalidad) }}</td>
+                    <td>{{ $disciplina->puntos_victoria }}</td>
+                    <td>{{ $disciplina->puntos_empate }}</td>
+                    <td>{{ $disciplina->permite_empate ? 'Sí' : 'No' }}</td>
                 </tr>
             @endforeach
         </tbody>

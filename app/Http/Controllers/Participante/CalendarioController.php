@@ -8,7 +8,8 @@ use App\Models\Partido;
 
 class CalendarioController extends Controller
 {
-    // Lista los partidos donde juega algún equipo del participante
+    // Lista los partidos en los que juegan los equipos del participante.
+    // Devuelve: la pantalla con el calendario.
     public function index()
     {
         $idsEquipos = Equipo::where('user_id', auth()->id())->pluck('id');

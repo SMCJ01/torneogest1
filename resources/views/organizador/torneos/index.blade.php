@@ -24,18 +24,22 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($torneos as $torneo)
+            @forelse ($torneos as $torneo)
                 <tr>
-                    <td>{{ $torneo['nombre'] }}</td>
-                    <td>{{ $torneo['disciplina'] }}</td>
-                    <td>{{ $torneo['formato'] }}</td>
-                    <td>{{ $torneo['inicio'] }}</td>
-                    <td>{{ $torneo['fin'] }}</td>
-                    <td>{{ $torneo['equipos'] }}</td>
-                    <td>{{ $torneo['visibilidad'] }}</td>
-                    <td>@include('partials.estado', ['estado' => $torneo['estado']])</td>
+                    <td>{{ $torneo->nombre }}</td>
+                    <td>{{ $torneo->disciplina->nombre }}</td>
+                    <td>{{ \App\Models\Torneo::FORMATOS[$torneo->formato] }}</td>
+                    <td>{{ \Carbon\Carbon::parse($torneo->fecha_inicio)->format('d/m/Y') }}</td>
+                    <td>{{ $torneo->fecha_fin ? \Carbon\Carbon::parse($torneo->fecha_fin)->format('d/m/Y') : '-' }}</td>
+                    <td>{{ $torneo->aprobadas }} / {{ $torneo->cupos }}</td>
+                    <td>{{ ucfirst($torneo->visibilidad) }}</td>
+                    <td>@include('partials.estado', ['estado' => $torneo->estado])</td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="8">Aún no has creado torneos.</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 @endsection

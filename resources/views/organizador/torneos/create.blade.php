@@ -13,9 +13,9 @@
 
         <flux:input name="nombre" label="Nombre del torneo" :value="old('nombre')" />
 
-        <flux:select name="disciplina" label="Disciplina" placeholder="Selecciona">
+        <flux:select name="disciplina_id" label="Disciplina" placeholder="Selecciona">
             @foreach ($disciplinas as $disciplina)
-                <flux:select.option value="{{ $disciplina }}" :selected="old('disciplina') == $disciplina">{{ $disciplina }}</flux:select.option>
+                <flux:select.option value="{{ $disciplina->id }}" :selected="old('disciplina_id') == $disciplina->id">{{ $disciplina->nombre }}</flux:select.option>
             @endforeach
         </flux:select>
 

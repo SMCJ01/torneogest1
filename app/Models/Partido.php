@@ -8,7 +8,7 @@ class Partido extends Model
 {
     protected $table = 'partidos';
 
-    protected $fillable = ['torneo_id', 'equipo_local_id', 'equipo_visitante_id', 'fecha', 'sede', 'estado'];
+    protected $fillable = ['torneo_id', 'equipo_local_id', 'equipo_visitante_id', 'fecha', 'sede', 'goles_local', 'goles_visitante', 'observaciones', 'estado'];
 
     public function torneo()
     {

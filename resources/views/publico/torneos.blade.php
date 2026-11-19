@@ -22,12 +22,12 @@
         <tbody>
             @forelse ($torneos as $torneo)
                 <tr>
-                    <td>{{ $torneo['nombre'] }}</td>
-                    <td>{{ $torneo['disciplina'] }}</td>
-                    <td>{{ $torneo['formato'] }}</td>
-                    <td>{{ $torneo['inicio'] }}</td>
-                    <td>{{ $torneo['equipos'] }}</td>
-                    <td>@include('partials.estado', ['estado' => $torneo['estado']])</td>
+                    <td>{{ $torneo->nombre }}</td>
+                    <td>{{ $torneo->disciplina->nombre }}</td>
+                    <td>{{ \App\Models\Torneo::FORMATOS[$torneo->formato] }}</td>
+                    <td>{{ \Carbon\Carbon::parse($torneo->fecha_inicio)->format('d/m/Y') }}</td>
+                    <td>{{ $torneo->aprobadas }} / {{ $torneo->cupos }}</td>
+                    <td>@include('partials.estado', ['estado' => $torneo->estado])</td>
                 </tr>
             @empty
                 <tr>

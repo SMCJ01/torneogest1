@@ -3,33 +3,60 @@
 namespace App\Http\Controllers\Organizador;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Inscripcion;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class InscripcionController extends Controller
 {
-    public function index(): View
+    // Lista las solicitudes de inscripción de los torneos del organizador.
+    // Devuelve: la pantalla con las solicitudes.
+    public function index()
     {
-        $inscripciones = [
-            ['id' => 1, 'torneo' => 'Liga Barrial Amarilis', 'equipo' => 'Los Halcones', 'capitan' => 'Participante Demo', 'fecha' => '2026-11-03', 'estado' => 'Pendiente'],
-            ['id' => 2, 'torneo' => 'Liga Barrial Amarilis', 'equipo' => 'Real Pillco', 'capitan' => 'Carlos Huamán', 'fecha' => '2026-11-03', 'estado' => 'Pendiente'],
-            ['id' => 3, 'torneo' => 'Liga Barrial Amarilis', 'equipo' => 'Deportivo Kotosh', 'capitan' => 'Ana Tarazona', 'fecha' => '2026-11-02', 'estado' => 'Aprobada'],
-            ['id' => 4, 'torneo' => 'Liga Barrial Amarilis', 'equipo' => 'Juventud Paucarbamba', 'capitan' => 'Luis Espinoza', 'fecha' => '2026-11-01', 'estado' => 'Rechazada'],
-        ];
+        $inscripciones = Inscripcion::whereHas('torneo', function ($consulta) {
+            $consulta->where('user_id', auth()->id());
+        })
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return view('organizador.inscripciones.index', compact('inscripciones'));
     }
 
-    public function revisar(Request $request): RedirectResponse
+    // Aprueba o rechaza una solicitud pendiente.
+    // Recibe: la solicitud elegida, si se aprueba o se rechaza y el motivo del rechazo.
+    // Devuelve: regresa a la lista con un mensaje de éxito o de error.
+    public function revisar(Request $request)
     {
         $request->validate([
-            'inscripcion_id' => ['required', 'integer'],
-            'decision' => ['required', 'in:aprobar,rechazar'],
-            'motivo' => ['required_if:decision,rechazar', 'nullable', 'string', 'max:255'],
+            'inscripcion_id' => 'required|exists:inscripciones,id',
+            'decision' => 'required|in:aprobar,rechazar',
+            'motivo' => 'required_if:decision,rechazar|nullable|string|max:255',
+        ], [
+            'motivo.required_if' => 'Debes indicar el motivo del rechazo.',
         ]);
 
-        return redirect()->route('organizador.inscripciones.index')
-            ->with('exito', 'Decisión validada correctamente. El cambio de estado se implementará en el siguiente hito.');
+        $inscripcion = Inscripcion::find($request->inscripcion_id);
+        $torneo = $inscripcion->torneo;
+
+        abort_if($torneo->user_id != auth()->id(), 403);
+
+        if ($inscripcion->estado != 'Pendiente') {
+            return back()->withErrors(['inscripcion_id' => 'Esta solicitud ya fue revisada.']);
+        }
+
+        if ($request->decision == 'aprobar') {
+            $aprobadas = $torneo->inscripciones()->where('estado', 'Aprobada')->count();
+
+            if ($aprobadas >= $torneo->cupos) {
+                return back()->withErrors(['inscripcion_id' => 'El torneo ya no tiene cupos disponibles.']);
+            }
+
+            $inscripcion->update(['estado' => 'Aprobada', 'observacion' => null]);
+
+            return back()->with('exito', "Inscripción de {$inscripcion->equipo->nombre} aprobada.");
+        }
+
+        $inscripcion->update(['estado' => 'Rechazada', 'observacion' => $request->motivo]);
+
+        return back()->with('exito', "Inscripción de {$inscripcion->equipo->nombre} rechazada.");
     }
 }

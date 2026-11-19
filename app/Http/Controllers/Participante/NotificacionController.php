@@ -7,7 +7,8 @@ use Illuminate\Http\Request;
 
 class NotificacionController extends Controller
 {
-    // Muestra las preferencias guardadas del participante
+    // Muestra las preferencias de recordatorios del participante.
+    // Devuelve: el formulario de preferencias.
     public function edit()
     {
         $usuario = auth()->user();
@@ -15,7 +16,9 @@ class NotificacionController extends Controller
         return view('participante.notificaciones.edit', compact('usuario'));
     }
 
-    // Guarda las preferencias en la tabla users
+    // Valida y guarda las preferencias de recordatorios.
+    // Recibe: activos, canal y horas de anticipación.
+    // Devuelve: regresa al formulario con un mensaje de éxito.
     public function update(Request $request)
     {
         $request->validate([
