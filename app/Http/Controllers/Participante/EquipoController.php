@@ -9,7 +9,8 @@ use Illuminate\Http\Request;
 
 class EquipoController extends Controller
 {
-    // Lista los equipos del participante que inició sesión
+    // Lista los equipos del participante que inició sesión.
+    // Devuelve: la pantalla con sus equipos.
     public function index()
     {
         $equipos = Equipo::where('user_id', auth()->id())->get();
@@ -17,7 +18,8 @@ class EquipoController extends Controller
         return view('participante.equipos.index', compact('equipos'));
     }
 
-    // Muestra el formulario para crear un equipo
+    // Muestra el formulario para crear un equipo.
+    // Devuelve: el formulario con las disciplinas.
     public function create()
     {
         $disciplinas = Disciplina::all();
@@ -25,7 +27,9 @@ class EquipoController extends Controller
         return view('participante.equipos.create', compact('disciplinas'));
     }
 
-    // Guarda el equipo en la base de datos
+    // Valida y guarda un equipo con el participante como capitán.
+    // Recibe: nombre, disciplina e integrantes.
+    // Devuelve: regresa a la lista con un mensaje de éxito.
     public function store(Request $request)
     {
         $request->validate([

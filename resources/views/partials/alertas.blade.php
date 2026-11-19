@@ -1,11 +1,7 @@
 @if (session('exito'))
-    <div class="alert alert-success">
-        {{ session('exito') }}
-    </div>
+    <flux:callout variant="success" icon="check-circle" heading="{{ session('exito') }}" class="mb-4" />
 @endif
 
 @if ($errors->any())
-    <div class="alert alert-danger">
-        Revisa los campos marcados en el formulario.
-    </div>
+    <flux:callout variant="danger" icon="x-circle" heading="Revisa los campos marcados en el formulario." class="mb-4" />
 @endif

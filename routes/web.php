@@ -3,7 +3,6 @@
 use App\Http\Controllers\Admin\DisciplinaController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\InicioController;
 use App\Http\Controllers\Organizador\InscripcionController as OrganizadorInscripcionController;
 use App\Http\Controllers\Organizador\PartidoController;
 use App\Http\Controllers\Organizador\TorneoController;
@@ -14,7 +13,7 @@ use App\Http\Controllers\Participante\NotificacionController;
 use App\Http\Controllers\PublicoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [InicioController::class, 'index'])->name('home');
+Route::view('/', 'welcome')->name('home');
 Route::get('/torneos-publicos', [PublicoController::class, 'torneos'])->name('publico.torneos');
 Route::get('/posiciones', [PublicoController::class, 'posiciones'])->name('publico.posiciones');
 

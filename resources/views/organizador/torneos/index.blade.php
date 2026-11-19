@@ -3,44 +3,43 @@
 @section('titulo', 'Mis torneos')
 
 @section('encabezado')
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div>
-            <h1 class="h3">Mis torneos</h1>
-            <p>Torneos que administras.</p>
-        </div>
-        <a href="{{ route('organizador.torneos.create') }}" class="btn btn-success">Crear torneo</a>
-    </div>
+    <flux:heading size="xl" level="1">Mis torneos</flux:heading>
+    <flux:text class="mb-6">Torneos que administras.</flux:text>
 @endsection
 
 @section('contenido')
-    <div class="table-responsive">
-        <table class="table table-bordered align-middle">
-            <thead>
+    <flux:button :href="route('organizador.torneos.create')" variant="primary" class="mb-4">Crear torneo</flux:button>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Torneo</th>
+                <th>Disciplina</th>
+                <th>Formato</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Equipos</th>
+                <th>Visibilidad</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($torneos as $torneo)
                 <tr>
-                    <th>Torneo</th>
-                    <th>Disciplina</th>
-                    <th>Formato</th>
-                    <th>Inicio</th>
-                    <th>Fin</th>
-                    <th>Equipos</th>
-                    <th>Visibilidad</th>
-                    <th>Estado</th>
+                    <td>{{ $torneo->nombre }}</td>
+                    <td>{{ $torneo->disciplina->nombre }}</td>
+                    <td>{{ \App\Models\Torneo::FORMATOS[$torneo->formato] }}</td>
+                    <td>{{ \Carbon\Carbon::parse($torneo->fecha_inicio)->format('d/m/Y') }}</td>
+                    <td>{{ $torneo->fecha_fin ? \Carbon\Carbon::parse($torneo->fecha_fin)->format('d/m/Y') : '-' }}</td>
+                    <td>{{ $torneo->aprobadas }} / {{ $torneo->cupos }}</td>
+                    <td>{{ ucfirst($torneo->visibilidad) }}</td>
+                    <td>@include('partials.estado', ['estado' => $torneo->estado])</td>
                 </tr>
-            </thead>
-            <tbody>
-                @foreach ($torneos as $torneo)
-                    <tr>
-                        <td>{{ $torneo['nombre'] }}</td>
-                        <td>{{ $torneo['disciplina'] }}</td>
-                        <td>{{ $torneo['formato'] }}</td>
-                        <td>{{ $torneo['inicio'] }}</td>
-                        <td>{{ $torneo['fin'] }}</td>
-                        <td>{{ $torneo['equipos'] }}</td>
-                        <td>{{ $torneo['visibilidad'] }}</td>
-                        <td>@include('partials.estado', ['estado' => $torneo['estado']])</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
+            @empty
+                <tr>
+                    <td colspan="8">Aún no has creado torneos.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
 @endsection

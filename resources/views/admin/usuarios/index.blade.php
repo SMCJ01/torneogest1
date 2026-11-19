@@ -3,40 +3,33 @@
 @section('titulo', 'Usuarios')
 
 @section('encabezado')
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div>
-            <h1 class="h3">Usuarios</h1>
-            <p>Usuarios registrados en la plataforma.</p>
-        </div>
-        <a href="{{ route('admin.usuarios.create') }}" class="btn btn-success">Registrar usuario</a>
-    </div>
+    <flux:heading size="xl" level="1">Usuarios</flux:heading>
+    <flux:text class="mb-6">Usuarios registrados en la plataforma.</flux:text>
 @endsection
 
 @section('contenido')
-    <div class="table-responsive">
-        <table class="table table-bordered align-middle">
-            <thead>
+    <flux:button :href="route('admin.usuarios.create')" variant="primary" class="mb-4">Registrar usuario</flux:button>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Rol</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($usuarios as $usuario)
                 <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Correo</th>
-                    <th>Teléfono</th>
-                    <th>Rol</th>
-                    <th>Estado</th>
+                    <td>{{ $usuario->id }}</td>
+                    <td>{{ $usuario->name }}</td>
+                    <td>{{ $usuario->email }}</td>
+                    <td>{{ $usuario->telefono }}</td>
+                    <td>{{ ucfirst($usuario->rol) }}</td>
                 </tr>
-            </thead>
-            <tbody>
-                @foreach ($usuarios as $usuario)
-                    <tr>
-                        <td>{{ $usuario['id'] }}</td>
-                        <td>{{ $usuario['nombre'] }}</td>
-                        <td>{{ $usuario['email'] }}</td>
-                        <td>{{ $usuario['telefono'] }}</td>
-                        <td>{{ ucfirst($usuario['rol']) }}</td>
-                        <td>@include('partials.estado', ['estado' => $usuario['activo'] ? 'Activo' : 'Inactivo'])</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
+            @endforeach
+        </tbody>
+    </table>
 @endsection

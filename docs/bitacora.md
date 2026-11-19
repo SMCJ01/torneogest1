@@ -24,3 +24,15 @@ Proyecto: TorneoGest · Lenguaje de Programación III · Hito 1 · Docente: Mg. 
 | 10/11/2026 | Mis equipos e Inscripciones conectados a la base de datos (listar y registrar) con validaciones. | 1 h 30 min | Había que impedir inscribir un equipo de otra disciplina o inscribirlo dos veces; se agregaron comprobaciones en el controlador que devuelven un mensaje de error al formulario. |
 | 10/11/2026 | Mi calendario, resumen del panel y preferencias de notificación con datos reales. | 1 h | En el panel, la consulta del próximo partido mezclaba `orWhereIn` con el filtro de estado; se agrupó la condición dentro de una función para que el filtro se aplique bien. |
 | 10/11/2026 | Pruebas automáticas del módulo (Pest) y pruebas manuales; documentación del Hito 2 (`docs/hito2/`). | 1 h | El mensaje de validación de «integrantes» se leía raro («El tamaño de...»); se agregaron mensajes personalizados. Resultado: 40 de 40 pruebas aprobadas. |
+| 10/11/2026 | Interfaz con el layout del starter kit Livewire: menú lateral con las opciones de cada rol, vistas con componentes Flux simples y colores de TorneoGest como color de acento. Se retiró Bootstrap. | 1 h 30 min | Las vistas usaban clases de Bootstrap que no existen en Tailwind; se reescribieron con `flux:input`, `flux:select` y `flux:button`, y una clase `.tabla` para las tablas. Se ejecutó `npm run build` para compilar los nuevos estilos. |
+
+## Hito 3 · Avance funcional
+
+| Fecha | Actividad realizada | Tiempo | Dificultades y solución |
+|---|---|---|---|
+| 17/11/2026 | Capturas del estado del Hito 2 para la comparación y rama `feature/hito3-administrador-organizador`. | 20 min | — |
+| 17/11/2026 | Migraciones nuevas: reglas de disciplina, datos del torneo (organizador, formato, fecha de fin, visibilidad) y marcador del partido. Seeder actualizado. | 40 min | «Mis torneos» salía vacío porque los torneos existentes no tenían organizador; se asignó en el seeder y en los registros existentes. |
+| 17/11/2026 | Administrador: registro de usuarios y disciplinas en la base de datos con validaciones. | 1 h | Se validó el correo único y la contraseña se guarda cifrada con el cast `hashed` del modelo. |
+| 17/11/2026 | Organizador: crear torneos, aprobar o rechazar inscripciones con control de cupos y registrar resultados. | 2 h | Un organizador no debía ver ni modificar torneos de otro; se filtró por `user_id` y se respondió 403 en los demás casos. |
+| 17/11/2026 | Torneos públicos y paneles de administrador y organizador con datos reales; comentarios en las funciones principales. | 40 min | Pint marcó el formato de los comentarios; se corrigió con `vendor/bin/pint`. |
+| 17/11/2026 | Pruebas automáticas (49 de 49), `database/script.sql`, capturas y documentos del Hito 3. | 1 h 30 min | — |

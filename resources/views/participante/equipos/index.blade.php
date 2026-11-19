@@ -3,40 +3,35 @@
 @section('titulo', 'Mis equipos')
 
 @section('encabezado')
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div>
-            <h1 class="h3">Mis equipos</h1>
-            <p>Equipos de los que eres capitán.</p>
-        </div>
-        <a href="{{ route('participante.equipos.create') }}" class="btn btn-success">Crear equipo</a>
-    </div>
+    <flux:heading size="xl" level="1">Mis equipos</flux:heading>
+    <flux:text class="mb-6">Equipos de los que eres capitán.</flux:text>
 @endsection
 
 @section('contenido')
-    <div class="table-responsive">
-        <table class="table table-bordered align-middle">
-            <thead>
+    <flux:button :href="route('participante.equipos.create')" variant="primary" class="mb-4">Crear equipo</flux:button>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Equipo</th>
+                <th>Disciplina</th>
+                <th>Capitán</th>
+                <th>Integrantes</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($equipos as $equipo)
                 <tr>
-                    <th>Equipo</th>
-                    <th>Disciplina</th>
-                    <th>Capitán</th>
-                    <th>Integrantes</th>
+                    <td>{{ $equipo->nombre }}</td>
+                    <td>{{ $equipo->disciplina->nombre }}</td>
+                    <td>{{ $equipo->capitan->name }}</td>
+                    <td>{{ $equipo->integrantes }}</td>
                 </tr>
-            </thead>
-            <tbody>
-                @forelse ($equipos as $equipo)
-                    <tr>
-                        <td>{{ $equipo->nombre }}</td>
-                        <td>{{ $equipo->disciplina->nombre }}</td>
-                        <td>{{ $equipo->capitan->name }}</td>
-                        <td>{{ $equipo->integrantes }}</td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="4">Todavía no perteneces a ningún equipo.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+            @empty
+                <tr>
+                    <td colspan="4">Todavía no tienes equipos.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
 @endsection

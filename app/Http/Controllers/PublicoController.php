@@ -2,23 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\View\View;
+use App\Models\Torneo;
 
 class PublicoController extends Controller
 {
-    public function torneos(): View
+    // Lista los torneos públicos para cualquier visitante.
+    // Devuelve: la pantalla con los torneos de visibilidad pública.
+    public function torneos()
     {
-        $torneos = [
-            ['nombre' => 'Copa UDH 2026', 'disciplina' => 'Fútbol', 'formato' => 'Fase de grupos + eliminación', 'inicio' => '2026-11-10', 'equipos' => '8 / 8', 'estado' => 'En curso'],
-            ['nombre' => 'Liga Barrial Amarilis', 'disciplina' => 'Fútbol', 'formato' => 'Round-robin', 'inicio' => '2026-11-20', 'equipos' => '5 / 10', 'estado' => 'Inscripciones'],
-            ['nombre' => 'Open de Tenis Huánuco', 'disciplina' => 'Tenis', 'formato' => 'Eliminación directa', 'inicio' => '2026-12-01', 'equipos' => '12 / 16', 'estado' => 'Inscripciones'],
-            ['nombre' => 'Torneo LoL Huánuco', 'disciplina' => 'eSports', 'formato' => 'Eliminación directa', 'inicio' => '2026-11-08', 'equipos' => '8 / 8', 'estado' => 'En curso'],
-        ];
+        $torneos = Torneo::where('visibilidad', 'publico')
+            ->withCount(['inscripciones as aprobadas' => function ($consulta) {
+                $consulta->where('estado', 'Aprobada');
+            }])
+            ->orderBy('fecha_inicio')
+            ->get();
 
         return view('publico.torneos', compact('torneos'));
     }
 
-    public function posiciones(): View
+    // Muestra la tabla de posiciones (pendiente: se calculará desde los resultados).
+    // Devuelve: la pantalla con la tabla de posiciones.
+    public function posiciones()
     {
         $torneo = 'Copa UDH 2026 · Grupo A';
 

@@ -3,49 +3,34 @@
 @section('titulo', 'Solicitar inscripción')
 
 @section('encabezado')
-    <h1 class="h3">Solicitar inscripción</h1>
-    <p>Solo aparecen los torneos con inscripciones abiertas.</p>
+    <flux:heading size="xl" level="1">Solicitar inscripción</flux:heading>
+    <flux:text class="mb-6">Solo aparecen los torneos con inscripciones abiertas.</flux:text>
 @endsection
 
 @section('contenido')
-    <div class="card">
-        <div class="card-body">
-            <form action="{{ route('participante.inscripciones.store') }}" method="POST" novalidate>
-                @csrf
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label for="torneo_id" class="form-label">Torneo</label>
-                        <select id="torneo_id" name="torneo_id" class="form-select @error('torneo_id') is-invalid @enderror">
-                            <option value="">Selecciona</option>
-                            @foreach ($torneos as $torneo)
-                                <option value="{{ $torneo->id }}" @selected(old('torneo_id') == $torneo->id)>{{ $torneo->nombre }} ({{ $torneo->disciplina->nombre }})</option>
-                            @endforeach
-                        </select>
-                        @error('torneo_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-                    <div class="col-md-6">
-                        <label for="equipo_id" class="form-label">Equipo</label>
-                        <select id="equipo_id" name="equipo_id" class="form-select @error('equipo_id') is-invalid @enderror">
-                            <option value="">Selecciona</option>
-                            @foreach ($equipos as $equipo)
-                                <option value="{{ $equipo->id }}" @selected(old('equipo_id') == $equipo->id)>{{ $equipo->nombre }} ({{ $equipo->disciplina->nombre }})</option>
-                            @endforeach
-                        </select>
-                        @error('equipo_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-                    <div class="col-12">
-                        <div class="form-check">
-                            <input class="form-check-input @error('acepta_reglamento') is-invalid @enderror" type="checkbox" id="acepta_reglamento" name="acepta_reglamento" value="1" @checked(old('acepta_reglamento'))>
-                            <label class="form-check-label" for="acepta_reglamento">Acepto el reglamento del torneo</label>
-                            @error('acepta_reglamento') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                        </div>
-                    </div>
-                </div>
-                <div class="mt-4 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">Enviar solicitud</button>
-                    <a href="{{ route('participante.inscripciones.index') }}" class="btn btn-outline-primary">Cancelar</a>
-                </div>
-            </form>
+    <form action="{{ route('participante.inscripciones.store') }}" method="POST" class="max-w-lg space-y-6" novalidate>
+        @csrf
+
+        <flux:select name="torneo_id" label="Torneo" placeholder="Selecciona">
+            @foreach ($torneos as $torneo)
+                <flux:select.option value="{{ $torneo->id }}" :selected="old('torneo_id') == $torneo->id">{{ $torneo->nombre }} ({{ $torneo->disciplina->nombre }})</flux:select.option>
+            @endforeach
+        </flux:select>
+
+        <flux:select name="equipo_id" label="Equipo" placeholder="Selecciona">
+            @foreach ($equipos as $equipo)
+                <flux:select.option value="{{ $equipo->id }}" :selected="old('equipo_id') == $equipo->id">{{ $equipo->nombre }} ({{ $equipo->disciplina->nombre }})</flux:select.option>
+            @endforeach
+        </flux:select>
+
+        <div>
+            <flux:checkbox name="acepta_reglamento" value="1" label="Acepto el reglamento del torneo" :checked="old('acepta_reglamento')" />
+            <flux:error name="acepta_reglamento" />
         </div>
-    </div>
+
+        <div class="flex gap-2">
+            <flux:button type="submit" variant="primary">Enviar solicitud</flux:button>
+            <flux:button :href="route('participante.inscripciones.index')">Cancelar</flux:button>
+        </div>
+    </form>
 @endsection
