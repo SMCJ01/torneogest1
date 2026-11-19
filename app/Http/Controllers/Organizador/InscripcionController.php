@@ -4,17 +4,12 @@ namespace App\Http\Controllers\Organizador;
 
 use App\Http\Controllers\Controller;
 use App\Models\Inscripcion;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class InscripcionController extends Controller
 {
-    /**
-     * Lista las solicitudes de inscripción de los torneos del organizador.
-     *
-     * @return View vista con las solicitudes
-     */
+    // Lista las solicitudes de inscripción de los torneos del organizador.
+    // Devuelve: la pantalla con las solicitudes.
     public function index()
     {
         $inscripciones = Inscripcion::whereHas('torneo', function ($consulta) {
@@ -26,12 +21,9 @@ class InscripcionController extends Controller
         return view('organizador.inscripciones.index', compact('inscripciones'));
     }
 
-    /**
-     * Aprueba o rechaza una solicitud pendiente.
-     *
-     * @param  Request  $request  id de la inscripción, decisión y motivo (obligatorio si rechaza)
-     * @return RedirectResponse vuelve a la lista con un mensaje de éxito o de error
-     */
+    // Aprueba o rechaza una solicitud pendiente.
+    // Recibe: la solicitud elegida, si se aprueba o se rechaza y el motivo del rechazo.
+    // Devuelve: regresa a la lista con un mensaje de éxito o de error.
     public function revisar(Request $request)
     {
         $request->validate([

@@ -3,15 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Torneo;
-use Illuminate\View\View;
 
 class PublicoController extends Controller
 {
-    /**
-     * Lista los torneos públicos para cualquier visitante.
-     *
-     * @return View vista con los torneos de visibilidad pública
-     */
+    // Lista los torneos públicos para cualquier visitante.
+    // Devuelve: la pantalla con los torneos de visibilidad pública.
     public function torneos()
     {
         $torneos = Torneo::where('visibilidad', 'publico')
@@ -24,11 +20,8 @@ class PublicoController extends Controller
         return view('publico.torneos', compact('torneos'));
     }
 
-    /**
-     * Muestra la tabla de posiciones (pendiente: se calculará desde los resultados).
-     *
-     * @return View vista con la tabla de posiciones
-     */
+    // Muestra la tabla de posiciones (pendiente: se calculará desde los resultados).
+    // Devuelve: la pantalla con la tabla de posiciones.
     public function posiciones()
     {
         $torneo = 'Copa UDH 2026 · Grupo A';

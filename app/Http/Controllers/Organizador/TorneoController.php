@@ -5,17 +5,12 @@ namespace App\Http\Controllers\Organizador;
 use App\Http\Controllers\Controller;
 use App\Models\Disciplina;
 use App\Models\Torneo;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class TorneoController extends Controller
 {
-    /**
-     * Lista los torneos creados por el organizador que inició sesión.
-     *
-     * @return View vista con sus torneos y equipos aprobados
-     */
+    // Lista los torneos creados por el organizador que inició sesión.
+    // Devuelve: la pantalla con sus torneos y equipos aprobados.
     public function index()
     {
         $torneos = Torneo::where('user_id', auth()->id())
@@ -28,11 +23,8 @@ class TorneoController extends Controller
         return view('organizador.torneos.index', compact('torneos'));
     }
 
-    /**
-     * Muestra el formulario para crear un torneo.
-     *
-     * @return View formulario con disciplinas y formatos
-     */
+    // Muestra el formulario para crear un torneo.
+    // Devuelve: el formulario con disciplinas y formatos.
     public function create()
     {
         $disciplinas = Disciplina::orderBy('nombre')->get();
@@ -41,12 +33,9 @@ class TorneoController extends Controller
         return view('organizador.torneos.create', compact('disciplinas', 'formatos'));
     }
 
-    /**
-     * Valida y guarda un torneo nuevo a nombre del organizador.
-     *
-     * @param  Request  $request  datos del formulario del torneo
-     * @return RedirectResponse vuelve a la lista con un mensaje de éxito
-     */
+    // Valida y guarda un torneo nuevo a nombre del organizador.
+    // Recibe: datos del formulario del torneo.
+    // Devuelve: regresa a la lista con un mensaje de éxito.
     public function store(Request $request)
     {
         $request->validate([

@@ -14,12 +14,9 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    /**
-     * Muestra el panel principal con un resumen según el rol del usuario.
-     *
-     * @param  Request  $request  petición con el usuario que inició sesión
-     * @return View panel del administrador, organizador o participante
-     */
+    // Muestra el panel principal con un resumen según el rol del usuario.
+    // Recibe: el usuario que inició sesión.
+    // Devuelve: el panel del administrador, del organizador o del participante.
     public function __invoke(Request $request): View
     {
         if ($request->user()->rol === 'participante') {
