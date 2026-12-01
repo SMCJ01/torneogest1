@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/torneos', [TorneoController::class, 'index'])->name('torneos.index');
         Route::get('/torneos/crear', [TorneoController::class, 'create'])->name('torneos.create');
         Route::post('/torneos', [TorneoController::class, 'store'])->name('torneos.store');
+        Route::post('/torneos/{id}/fixture', [TorneoController::class, 'generarFixture'])->whereNumber('id')->name('torneos.fixture');
         Route::get('/inscripciones', [OrganizadorInscripcionController::class, 'index'])->name('inscripciones.index');
         Route::post('/inscripciones/revisar', [OrganizadorInscripcionController::class, 'revisar'])->name('inscripciones.revisar');
         Route::get('/partidos', [PartidoController::class, 'index'])->name('partidos.index');
