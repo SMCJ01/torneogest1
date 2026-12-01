@@ -49,6 +49,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/inscripciones', [ParticipanteInscripcionController::class, 'index'])->name('inscripciones.index');
         Route::get('/inscripciones/solicitar', [ParticipanteInscripcionController::class, 'create'])->name('inscripciones.create');
         Route::post('/inscripciones', [ParticipanteInscripcionController::class, 'store'])->name('inscripciones.store');
+        Route::post('/inscripciones/{id}/cancelar', [ParticipanteInscripcionController::class, 'cancelar'])->whereNumber('id')->name('inscripciones.cancelar');
         Route::get('/calendario', [CalendarioController::class, 'index'])->name('calendario.index');
         Route::get('/notificaciones', [NotificacionController::class, 'edit'])->name('notificaciones.edit');
         Route::post('/notificaciones', [NotificacionController::class, 'update'])->name('notificaciones.update');
