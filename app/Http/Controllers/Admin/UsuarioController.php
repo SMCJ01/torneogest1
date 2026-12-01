@@ -4,13 +4,15 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class UsuarioController extends Controller
 {
     // Lista todos los usuarios registrados.
     // Devuelve: la pantalla con la tabla de usuarios.
-    public function index()
+    public function index(): View
     {
         $usuarios = User::orderBy('id')->get();
 
@@ -19,7 +21,7 @@ class UsuarioController extends Controller
 
     // Muestra el formulario para registrar un usuario.
     // Devuelve: el formulario con la lista de roles.
-    public function create()
+    public function create(): View
     {
         $roles = ['administrador' => 'Administrador', 'organizador' => 'Organizador', 'participante' => 'Participante'];
 
@@ -29,7 +31,7 @@ class UsuarioController extends Controller
     // Valida y guarda un usuario nuevo con el rol elegido.
     // Recibe: datos del formulario (nombre, correo, teléfono, rol y contraseña).
     // Devuelve: regresa a la lista con un mensaje de éxito.
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'name' => 'required|string|max:255',

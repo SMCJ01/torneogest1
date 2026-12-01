@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Equipo extends Model
 {
@@ -10,13 +11,14 @@ class Equipo extends Model
 
     protected $fillable = ['nombre', 'disciplina_id', 'user_id', 'integrantes'];
 
-    public function disciplina()
+    /** @return BelongsTo<Disciplina, $this> */
+    public function disciplina(): BelongsTo
     {
         return $this->belongsTo(Disciplina::class);
     }
 
-    // Capitán del equipo
-    public function capitan()
+    /** @return BelongsTo<User, $this> */
+    public function capitan(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }

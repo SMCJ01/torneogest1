@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Inscripcion extends Model
 {
@@ -10,12 +11,14 @@ class Inscripcion extends Model
 
     protected $fillable = ['torneo_id', 'equipo_id', 'estado', 'observacion'];
 
-    public function torneo()
+    /** @return BelongsTo<Torneo, $this> */
+    public function torneo(): BelongsTo
     {
         return $this->belongsTo(Torneo::class);
     }
 
-    public function equipo()
+    /** @return BelongsTo<Equipo, $this> */
+    public function equipo(): BelongsTo
     {
         return $this->belongsTo(Equipo::class);
     }

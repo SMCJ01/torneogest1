@@ -4,13 +4,15 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Disciplina;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class DisciplinaController extends Controller
 {
     // Lista las disciplinas con sus reglas de puntuación.
     // Devuelve: la pantalla con la tabla de disciplinas.
-    public function index()
+    public function index(): View
     {
         $disciplinas = Disciplina::orderBy('id')->get();
 
@@ -19,7 +21,7 @@ class DisciplinaController extends Controller
 
     // Muestra el formulario para crear una disciplina.
     // Devuelve: el formulario de disciplina.
-    public function create()
+    public function create(): View
     {
         return view('admin.disciplinas.create');
     }
@@ -27,7 +29,7 @@ class DisciplinaController extends Controller
     // Valida y guarda una disciplina nueva.
     // Recibe: datos del formulario (nombre, modalidad, puntos y si permite empate).
     // Devuelve: regresa a la lista con un mensaje de éxito.
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'nombre' => 'required|string|max:100|unique:disciplinas,nombre',
