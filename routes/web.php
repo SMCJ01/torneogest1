@@ -37,6 +37,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/inscripciones', [OrganizadorInscripcionController::class, 'index'])->name('inscripciones.index');
         Route::post('/inscripciones/revisar', [OrganizadorInscripcionController::class, 'revisar'])->name('inscripciones.revisar');
         Route::get('/partidos', [PartidoController::class, 'index'])->name('partidos.index');
+        Route::post('/partidos/recordatorios', [PartidoController::class, 'enviarRecordatorios'])->name('partidos.recordatorios');
         Route::get('/partidos/{id}/resultado', [PartidoController::class, 'resultado'])->whereNumber('id')->name('partidos.resultado');
         Route::post('/partidos/{id}/resultado', [PartidoController::class, 'guardarResultado'])->whereNumber('id')->name('partidos.guardar-resultado');
     });
