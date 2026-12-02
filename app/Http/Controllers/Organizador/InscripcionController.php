@@ -4,13 +4,15 @@ namespace App\Http\Controllers\Organizador;
 
 use App\Http\Controllers\Controller;
 use App\Models\Inscripcion;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class InscripcionController extends Controller
 {
     // Lista las solicitudes de inscripción de los torneos del organizador.
     // Devuelve: la pantalla con las solicitudes.
-    public function index()
+    public function index(): View
     {
         $inscripciones = Inscripcion::whereHas('torneo', function ($consulta) {
             $consulta->where('user_id', auth()->id());
@@ -24,7 +26,7 @@ class InscripcionController extends Controller
     // Aprueba o rechaza una solicitud pendiente.
     // Recibe: la solicitud elegida, si se aprueba o se rechaza y el motivo del rechazo.
     // Devuelve: regresa a la lista con un mensaje de éxito o de error.
-    public function revisar(Request $request)
+    public function revisar(Request $request): RedirectResponse
     {
         $request->validate([
             'inscripcion_id' => 'required|exists:inscripciones,id',
@@ -34,7 +36,7 @@ class InscripcionController extends Controller
             'motivo.required_if' => 'Debes indicar el motivo del rechazo.',
         ]);
 
-        $inscripcion = Inscripcion::find($request->inscripcion_id);
+        $inscripcion = Inscripcion::findOrFail($request->integer('inscripcion_id'));
         $torneo = $inscripcion->torneo;
 
         abort_if($torneo->user_id != auth()->id(), 403);

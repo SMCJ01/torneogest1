@@ -103,6 +103,7 @@ CREATE TABLE `partidos` (
   `torneo_id` bigint unsigned NOT NULL,
   `equipo_local_id` bigint unsigned NOT NULL,
   `equipo_visitante_id` bigint unsigned NOT NULL,
+  `ronda` int NOT NULL DEFAULT '1',
   `fecha` datetime NOT NULL,
   `sede` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `estado` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Programado',

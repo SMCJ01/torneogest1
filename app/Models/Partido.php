@@ -3,24 +3,35 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Partido extends Model
 {
     protected $table = 'partidos';
 
-    protected $fillable = ['torneo_id', 'equipo_local_id', 'equipo_visitante_id', 'fecha', 'sede', 'goles_local', 'goles_visitante', 'observaciones', 'estado'];
+    protected $fillable = ['torneo_id', 'equipo_local_id', 'equipo_visitante_id', 'ronda', 'fecha', 'sede', 'goles_local', 'goles_visitante', 'observaciones', 'estado'];
 
-    public function torneo()
+    protected function casts(): array
+    {
+        return [
+            'fecha' => 'datetime',
+        ];
+    }
+
+    /** @return BelongsTo<Torneo, $this> */
+    public function torneo(): BelongsTo
     {
         return $this->belongsTo(Torneo::class);
     }
 
-    public function local()
+    /** @return BelongsTo<Equipo, $this> */
+    public function local(): BelongsTo
     {
         return $this->belongsTo(Equipo::class, 'equipo_local_id');
     }
 
-    public function visitante()
+    /** @return BelongsTo<Equipo, $this> */
+    public function visitante(): BelongsTo
     {
         return $this->belongsTo(Equipo::class, 'equipo_visitante_id');
     }

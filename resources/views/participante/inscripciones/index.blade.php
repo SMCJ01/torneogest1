@@ -18,6 +18,7 @@
                 <th>Fecha</th>
                 <th>Estado</th>
                 <th>Observación</th>
+                <th>Acción</th>
             </tr>
         </thead>
         <tbody>
@@ -28,10 +29,20 @@
                     <td>{{ $inscripcion->created_at->format('d/m/Y') }}</td>
                     <td>@include('partials.estado', ['estado' => $inscripcion->estado])</td>
                     <td>{{ $inscripcion->observacion ?? '—' }}</td>
+                    <td>
+                        @if ($inscripcion->estado == 'Pendiente')
+                            <form action="{{ route('participante.inscripciones.cancelar', $inscripcion->id) }}" method="POST">
+                                @csrf
+                                <flux:button size="sm" type="submit">Cancelar</flux:button>
+                            </form>
+                        @else
+                            —
+                        @endif
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">Todavía no tienes inscripciones.</td>
+                    <td colspan="6">Todavía no tienes inscripciones.</td>
                 </tr>
             @endforelse
         </tbody>

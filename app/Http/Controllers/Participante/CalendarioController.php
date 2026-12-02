@@ -5,12 +5,13 @@ namespace App\Http\Controllers\Participante;
 use App\Http\Controllers\Controller;
 use App\Models\Equipo;
 use App\Models\Partido;
+use Illuminate\View\View;
 
 class CalendarioController extends Controller
 {
     // Lista los partidos en los que juegan los equipos del participante.
     // Devuelve: la pantalla con el calendario.
-    public function index()
+    public function index(): View
     {
         $idsEquipos = Equipo::where('user_id', auth()->id())->pluck('id');
 
