@@ -3,5 +3,11 @@
 @endif
 
 @if ($errors->any())
-    <flux:callout variant="danger" icon="x-circle" heading="Revisa los campos marcados en el formulario." class="mb-4" />
+    <flux:callout variant="danger" icon="x-circle" heading="Revisa los datos:" class="mb-4">
+        <flux:callout.text>
+            @foreach ($errors->all() as $error)
+                {{ $error }}<br>
+            @endforeach
+        </flux:callout.text>
+    </flux:callout>
 @endif

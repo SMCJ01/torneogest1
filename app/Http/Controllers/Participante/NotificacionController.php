@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\Participante;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class NotificacionController extends Controller
 {
     // Muestra las preferencias de recordatorios del participante.
     // Devuelve: el formulario de preferencias.
-    public function edit()
+    public function edit(): View
     {
         $usuario = auth()->user();
 
@@ -19,7 +21,7 @@ class NotificacionController extends Controller
     // Valida y guarda las preferencias de recordatorios.
     // Recibe: activos, canal y horas de anticipación.
     // Devuelve: regresa al formulario con un mensaje de éxito.
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         $request->validate([
             'activos' => 'required|boolean',

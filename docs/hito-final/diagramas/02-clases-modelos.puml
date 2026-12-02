@@ -1,0 +1,72 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide circle
+class User {
+  +name: string
+  +email: string
+  +telefono: string
+  +rol: string
+  +password: string
+  +notif_activos: bool
+  +notif_canal: string
+  +notif_anticipacion: int
+  +initials(): string
+}
+class Disciplina {
+  +nombre: string
+  +modalidad: string
+  +puntos_victoria: int
+  +puntos_empate: int
+  +permite_empate: bool
+}
+class Torneo {
+  +FORMATOS: array
+  +nombre: string
+  +descripcion: string
+  +formato: string
+  +fecha_inicio: date
+  +fecha_fin: date
+  +cupos: int
+  +visibilidad: string
+  +estado: string
+  +disciplina(): BelongsTo
+  +organizador(): BelongsTo
+  +inscripciones(): HasMany
+  +partidos(): HasMany
+}
+class Equipo {
+  +nombre: string
+  +integrantes: int
+  +disciplina(): BelongsTo
+  +capitan(): BelongsTo
+}
+class Inscripcion {
+  +estado: string
+  +observacion: string
+  +torneo(): BelongsTo
+  +equipo(): BelongsTo
+}
+class Partido {
+  +ronda: int
+  +fecha: datetime
+  +sede: string
+  +goles_local: int
+  +goles_visitante: int
+  +observaciones: string
+  +estado: string
+  +torneo(): BelongsTo
+  +local(): BelongsTo
+  +visitante(): BelongsTo
+}
+Disciplina "1" -- "0..*" Torneo
+Disciplina "1" -- "0..*" Equipo
+User "1" -- "0..*" Torneo : organiza >
+User "1" -- "0..*" Equipo : capitán de >
+Torneo "1" -- "0..*" Inscripcion
+Equipo "1" -- "0..*" Inscripcion
+Torneo "1" -- "0..*" Partido
+Equipo "2" -- "0..*" Partido : local / visitante
+@enduml

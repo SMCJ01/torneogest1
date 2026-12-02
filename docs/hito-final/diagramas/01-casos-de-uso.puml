@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam defaultFontName Arial
+left to right direction
+actor Visitante
+actor Participante
+actor Organizador
+actor Administrador
+rectangle "TorneoGest" {
+  usecase "Registrarse" as UC01
+  usecase "Iniciar sesión" as UC02
+  usecase "Consultar torneos públicos" as UC03
+  usecase "Consultar tabla de posiciones" as UC04
+  usecase "Ver panel con resumen" as UC05
+  usecase "Registrar usuario" as UC06
+  usecase "Registrar disciplina" as UC07
+  usecase "Crear torneo" as UC08
+  usecase "Revisar inscripción" as UC09
+  usecase "Generar fixture" as UC10
+  usecase "Registrar resultado" as UC11
+  usecase "Enviar recordatorios" as UC12
+  usecase "Crear equipo" as UC13
+  usecase "Solicitar inscripción" as UC14
+  usecase "Cancelar inscripción" as UC15
+  usecase "Ver calendario" as UC16
+  usecase "Configurar notificaciones" as UC17
+}
+Visitante --> UC01
+Visitante --> UC02
+Visitante --> UC03
+Visitante --> UC04
+Administrador --> UC05
+Administrador --> UC06
+Administrador --> UC07
+Organizador --> UC05
+Organizador --> UC08
+Organizador --> UC09
+Organizador --> UC10
+Organizador --> UC11
+Organizador --> UC12
+Participante --> UC05
+Participante --> UC13
+Participante --> UC14
+Participante --> UC15
+Participante --> UC16
+Participante --> UC17
+@enduml

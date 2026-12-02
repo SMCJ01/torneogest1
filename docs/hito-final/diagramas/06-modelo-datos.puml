@@ -1,0 +1,81 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam defaultFontName Arial
+hide circle
+hide methods
+entity "users" as users {
+  * id : bigint <<PK>>
+  --
+  name : varchar(255)
+  email : varchar(255) <<UNIQUE>>
+  telefono : varchar
+  rol : varchar
+  password : varchar(255)
+  notif_activos : tinyint(1)
+  notif_canal : varchar
+  notif_anticipacion : int
+}
+entity "disciplinas" as disciplinas {
+  * id : bigint <<PK>>
+  --
+  nombre : varchar
+  modalidad : varchar
+  puntos_victoria : int
+  puntos_empate : int
+  permite_empate : tinyint(1)
+}
+entity "torneos" as torneos {
+  * id : bigint <<PK>>
+  --
+  nombre : varchar
+  descripcion : varchar
+  disciplina_id : bigint <<FK>>
+  user_id : bigint <<FK>>
+  formato : varchar
+  fecha_inicio : date
+  fecha_fin : date
+  cupos : int
+  visibilidad : varchar
+  estado : varchar
+}
+entity "equipos" as equipos {
+  * id : bigint <<PK>>
+  --
+  nombre : varchar <<UNIQUE>>
+  disciplina_id : bigint <<FK>>
+  user_id : bigint <<FK>>
+  integrantes : int
+}
+entity "inscripciones" as inscripciones {
+  * id : bigint <<PK>>
+  --
+  torneo_id : bigint <<FK>>
+  equipo_id : bigint <<FK>>
+  estado : varchar
+  observacion : varchar
+}
+entity "partidos" as partidos {
+  * id : bigint <<PK>>
+  --
+  torneo_id : bigint <<FK>>
+  equipo_local_id : bigint <<FK>>
+  equipo_visitante_id : bigint <<FK>>
+  ronda : int
+  fecha : datetime
+  sede : varchar
+  goles_local : int
+  goles_visitante : int
+  observaciones : varchar
+  estado : varchar
+}
+disciplinas ||--o{ torneos
+users |o--o{ torneos
+disciplinas ||--o{ equipos
+users ||--o{ equipos
+torneos ||--o{ inscripciones
+equipos ||--o{ inscripciones
+torneos ||--o{ partidos
+equipos ||--o{ partidos : local
+equipos ||--o{ partidos : visitante
+@enduml

@@ -18,10 +18,13 @@ class DatosPruebaSeeder extends Seeder
         $tenis = Disciplina::create(['nombre' => 'Tenis', 'modalidad' => 'individual', 'puntos_victoria' => 2, 'puntos_empate' => 0, 'permite_empate' => false]);
         $lol = Disciplina::create(['nombre' => 'eSports (League of Legends)', 'modalidad' => 'equipos', 'puntos_victoria' => 3, 'puntos_empate' => 0, 'permite_empate' => false]);
 
+        // Fechas a partir de hoy, para que la demo siempre tenga partidos próximos.
+        $manana = now()->addDay();
+
         $organizador = User::where('email', 'organizador@torneogest.test')->first();
 
         $copa = Torneo::create(['nombre' => 'Copa UDH 2026', 'disciplina_id' => $futbol->id, 'user_id' => $organizador->id, 'formato' => 'grupos', 'fecha_inicio' => '2026-11-10', 'fecha_fin' => '2026-12-05', 'cupos' => 8, 'visibilidad' => 'publico', 'estado' => 'En curso']);
-        $liga = Torneo::create(['nombre' => 'Liga Barrial Amarilis', 'disciplina_id' => $futbol->id, 'user_id' => $organizador->id, 'formato' => 'round_robin', 'fecha_inicio' => '2026-11-25', 'fecha_fin' => '2026-12-20', 'cupos' => 10, 'visibilidad' => 'publico', 'estado' => 'Inscripciones']);
+        $liga = Torneo::create(['nombre' => 'Liga Barrial Amarilis', 'disciplina_id' => $futbol->id, 'user_id' => $organizador->id, 'formato' => 'round_robin', 'fecha_inicio' => $manana->toDateString(), 'fecha_fin' => $manana->copy()->addWeeks(4)->toDateString(), 'cupos' => 10, 'visibilidad' => 'publico', 'estado' => 'Inscripciones']);
         Torneo::create(['nombre' => 'Open de Tenis Huánuco', 'disciplina_id' => $tenis->id, 'user_id' => $organizador->id, 'formato' => 'eliminacion_directa', 'fecha_inicio' => '2026-12-01', 'fecha_fin' => '2026-12-03', 'cupos' => 16, 'visibilidad' => 'privado', 'estado' => 'Inscripciones']);
         $torneoLol = Torneo::create(['nombre' => 'Torneo LoL Huánuco', 'disciplina_id' => $lol->id, 'user_id' => $organizador->id, 'formato' => 'eliminacion_directa', 'fecha_inicio' => '2026-11-12', 'fecha_fin' => '2026-11-30', 'cupos' => 6, 'visibilidad' => 'publico', 'estado' => 'Inscripciones']);
 
@@ -48,7 +51,7 @@ class DatosPruebaSeeder extends Seeder
         Inscripcion::create(['torneo_id' => $copa->id, 'equipo_id' => $realPillco->id, 'estado' => 'Aprobada']);
 
         Partido::create(['torneo_id' => $copa->id, 'equipo_local_id' => $halcones->id, 'equipo_visitante_id' => $leones->id, 'fecha' => '2026-11-10 16:00', 'sede' => 'Estadio Heraclio Tapia', 'goles_local' => 3, 'goles_visitante' => 0, 'estado' => 'Finalizado']);
-        Partido::create(['torneo_id' => $copa->id, 'equipo_local_id' => $realPillco->id, 'equipo_visitante_id' => $halcones->id, 'fecha' => '2026-11-17 16:00', 'sede' => 'Losa UDH La Esperanza', 'estado' => 'Programado']);
+        Partido::create(['torneo_id' => $copa->id, 'equipo_local_id' => $realPillco->id, 'equipo_visitante_id' => $halcones->id, 'fecha' => $manana->copy()->setTime(16, 0), 'sede' => 'Losa UDH La Esperanza', 'estado' => 'Programado']);
         Partido::create(['torneo_id' => $torneoLol->id, 'equipo_local_id' => $kotosh->id, 'equipo_visitante_id' => $pillcoEsports->id, 'fecha' => '2026-11-12 19:00', 'sede' => 'En línea', 'estado' => 'Programado']);
     }
 }

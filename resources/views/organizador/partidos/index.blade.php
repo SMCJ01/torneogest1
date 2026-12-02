@@ -8,10 +8,16 @@
 @endsection
 
 @section('contenido')
+    <form action="{{ route('organizador.partidos.recordatorios') }}" method="POST" class="mb-4">
+        @csrf
+        <flux:button type="submit" variant="primary">Enviar recordatorios por correo</flux:button>
+    </form>
+
     <table class="tabla">
         <thead>
             <tr>
                 <th>Torneo</th>
+                <th>Fecha N.º</th>
                 <th>Local</th>
                 <th>Visitante</th>
                 <th>Fecha y hora</th>
@@ -25,6 +31,7 @@
             @forelse ($partidos as $partido)
                 <tr>
                     <td>{{ $partido->torneo->nombre }}</td>
+                    <td>{{ $partido->ronda }}</td>
                     <td>{{ $partido->local->nombre }}</td>
                     <td>{{ $partido->visitante->nombre }}</td>
                     <td>{{ \Carbon\Carbon::parse($partido->fecha)->format('d/m/Y H:i') }}</td>
@@ -41,7 +48,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8">No hay partidos en tus torneos.</td>
+                    <td colspan="9">No hay partidos en tus torneos.</td>
                 </tr>
             @endforelse
         </tbody>

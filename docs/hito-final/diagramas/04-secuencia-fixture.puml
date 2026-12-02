@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam defaultFontName Arial
+actor Organizador
+boundary "Vista\ntorneos/index" as V
+control "TorneoController" as C
+entity "Torneo / Partido" as M
+database "MySQL" as DB
+Organizador -> V : clic en «Generar fixture»
+V -> C : POST /organizador/torneos/{id}/fixture
+C -> M : Torneo::findOrFail(id)
+M -> DB : SELECT * FROM torneos WHERE id = ?
+DB --> M : torneo
+alt torneo de otro organizador
+  C --> V : 403 Acceso denegado
+end
+C -> M : partidos()->exists()
+M -> DB : SELECT ... FROM partidos WHERE torneo_id = ?
+alt ya tiene partidos
+  C --> V : error «el fixture ya fue generado»
+end
+C -> M : inscripciones aprobadas
+M -> DB : SELECT equipo_id FROM inscripciones WHERE estado = 'Aprobada'
+DB --> C : equipos
+alt menos de 2 equipos
+  C --> V : error «se necesitan al menos 2 equipos aprobados»
+end
+C -> C : todosContraTodos(equipos)
+loop por cada pareja de cada fecha
+  C -> M : Partido::create(...)
+  M -> DB : INSERT INTO partidos
+end
+C -> M : torneo->update(estado = 'En curso')
+M -> DB : UPDATE torneos
+C --> V : redirige con «Fixture generado: N partidos»
+V --> Organizador : mensaje de éxito
+@enduml

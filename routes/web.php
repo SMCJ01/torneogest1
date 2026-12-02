@@ -33,9 +33,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/torneos', [TorneoController::class, 'index'])->name('torneos.index');
         Route::get('/torneos/crear', [TorneoController::class, 'create'])->name('torneos.create');
         Route::post('/torneos', [TorneoController::class, 'store'])->name('torneos.store');
+        Route::post('/torneos/{id}/fixture', [TorneoController::class, 'generarFixture'])->whereNumber('id')->name('torneos.fixture');
         Route::get('/inscripciones', [OrganizadorInscripcionController::class, 'index'])->name('inscripciones.index');
         Route::post('/inscripciones/revisar', [OrganizadorInscripcionController::class, 'revisar'])->name('inscripciones.revisar');
         Route::get('/partidos', [PartidoController::class, 'index'])->name('partidos.index');
+        Route::post('/partidos/recordatorios', [PartidoController::class, 'enviarRecordatorios'])->name('partidos.recordatorios');
         Route::get('/partidos/{id}/resultado', [PartidoController::class, 'resultado'])->whereNumber('id')->name('partidos.resultado');
         Route::post('/partidos/{id}/resultado', [PartidoController::class, 'guardarResultado'])->whereNumber('id')->name('partidos.guardar-resultado');
     });
@@ -47,6 +49,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/inscripciones', [ParticipanteInscripcionController::class, 'index'])->name('inscripciones.index');
         Route::get('/inscripciones/solicitar', [ParticipanteInscripcionController::class, 'create'])->name('inscripciones.create');
         Route::post('/inscripciones', [ParticipanteInscripcionController::class, 'store'])->name('inscripciones.store');
+        Route::post('/inscripciones/{id}/cancelar', [ParticipanteInscripcionController::class, 'cancelar'])->whereNumber('id')->name('inscripciones.cancelar');
         Route::get('/calendario', [CalendarioController::class, 'index'])->name('calendario.index');
         Route::get('/notificaciones', [NotificacionController::class, 'edit'])->name('notificaciones.edit');
         Route::post('/notificaciones', [NotificacionController::class, 'update'])->name('notificaciones.update');

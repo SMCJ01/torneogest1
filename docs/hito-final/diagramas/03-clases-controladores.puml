@@ -1,0 +1,90 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+class Controller
+package "Admin" {
+  class UsuarioController {
+    +index()
+    +create()
+    +store(request)
+  }
+  class DisciplinaController {
+    +index()
+    +create()
+    +store(request)
+  }
+}
+package "Organizador" {
+  class TorneoController {
+    +index()
+    +create()
+    +store(request)
+    +generarFixture(id)
+    -todosContraTodos(equipos)
+  }
+  class "InscripcionController" as OrgInscripcion {
+    +index()
+    +revisar(request, id)
+  }
+  class PartidoController {
+    +index()
+    +resultado(id)
+    +guardarResultado(request, id)
+    +enviarRecordatorios()
+    -buscarPartido(id)
+  }
+}
+package "Participante" {
+  class EquipoController {
+    +index()
+    +create()
+    +store(request)
+  }
+  class "InscripcionController" as ParInscripcion {
+    +index()
+    +create()
+    +store(request)
+    +cancelar(id)
+  }
+  class CalendarioController {
+    +index()
+  }
+  class NotificacionController {
+    +edit()
+    +update(request)
+  }
+}
+class DashboardController {
+  +__invoke()
+}
+class PublicoController {
+  +torneos()
+  +posiciones(request)
+  -sumarResultado(...)
+}
+class VerificarRol <<middleware>> {
+  +handle(request, next, roles)
+}
+class RecordatorioPartido <<Mailable>> {
+  +partido: Partido
+  +equipo: Equipo
+  +envelope()
+  +content()
+}
+Controller <|-- UsuarioController
+Controller <|-- DisciplinaController
+Controller <|-- TorneoController
+Controller <|-- OrgInscripcion
+Controller <|-- PartidoController
+Controller <|-- EquipoController
+Controller <|-- ParInscripcion
+Controller <|-- CalendarioController
+Controller <|-- NotificacionController
+Controller <|-- DashboardController
+Controller <|-- PublicoController
+PartidoController ..> RecordatorioPartido : envía
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+skinparam monochrome true
+skinparam defaultFontName Arial
+actor Organizador
+boundary "Vista\npartidos/resultado" as V
+control "PartidoController" as C
+entity "Partido / Disciplina" as M
+database "MySQL" as DB
+Organizador -> V : escribe los goles y pulsa «Guardar»
+V -> C : POST /organizador/partidos/{id}/resultado
+C -> C : buscarPartido(id)
+C -> M : Partido::findOrFail(id)
+M -> DB : SELECT * FROM partidos WHERE id = ?
+DB --> M : partido
+alt partido de otro organizador
+  C --> V : 403 Acceso denegado
+end
+C -> C : validate(goles_local, goles_visitante)
+alt datos inválidos
+  C --> V : vuelve al formulario con los errores
+end
+C -> M : partido->torneo->disciplina
+M -> DB : SELECT ... FROM torneos, disciplinas
+alt empate y la disciplina no lo permite
+  C --> V : error «la disciplina no permite empates»
+end
+C -> M : partido->update(goles, estado = 'Finalizado')
+M -> DB : UPDATE partidos
+C --> V : redirige con «Resultado registrado»
+V --> Organizador : mensaje de éxito
+@enduml
